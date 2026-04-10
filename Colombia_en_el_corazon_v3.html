@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colombia en el corazón — ELE B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --amarillo:#F5C518;--rojo:#C0392B;--azul:#1A3A6B;--verde:#1B7A3A;--naranja:#D4600A;
+  --azul-claro:#E8F0FA;--verde-claro:#E4F5EC;--gris:#F2F3F4;--blanco:#fff;
+  --negro:#1C1C1C;--texto:#2D2D2D;--borde:#DDD;--radio:12px;
+  --cafe:#5C3317;--crema:#FDF6E3;--coral:#E8735A;
+}
+body{font-family:'Nunito',sans-serif;background:var(--crema);color:var(--texto);min-height:100vh}
+
+/* ═══ HERO BACKGROUND PATTERN ═══ */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F5C518' fill-opacity='0.04'%3E%3Cpath d='M30 0C13.4 0 0 13.4 0 30s13.4 30 30 30 30-13.4 30-30S46.6 0 30 0zm0 54C16.8 54 6 43.2 6 30S16.8 6 30 6s24 10.8 24 24-10.8 24-24 24z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ═══ NAV ═══ */
+#nav{
+  background:linear-gradient(135deg,#0D2444 0%,#1A3A6B 60%,#0D2444 100%);
+  color:#fff;position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+  border-bottom:3px solid var(--amarillo);
+}
+#nav-top{display:flex;align-items:center;gap:12px;padding:10px 20px}
+#nav-top .logo{
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:900;
+  color:var(--amarillo);flex:1;letter-spacing:.5px;
+  text-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+#nav-top .logo span{color:#fff;font-weight:400;font-size:14px;font-family:'Nunito',sans-serif}
+#nav-top .nivel{font-size:11px;background:var(--rojo);padding:4px 12px;border-radius:20px;color:#fff;font-weight:700;letter-spacing:.5px}
+#nav-clases{display:flex;overflow-x:auto;gap:4px;padding:8px 16px 10px;scrollbar-width:none}
+#nav-clases::-webkit-scrollbar{display:none}
+.cls-btn{
+  background:transparent;border:1.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);
+  padding:6px 18px;border-radius:20px;cursor:pointer;font-size:13px;white-space:nowrap;
+  transition:.25s;font-family:'Nunito',sans-serif;font-weight:600;
+}
+.cls-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.cls-btn.active{background:var(--amarillo);color:#0D2444;border-color:var(--amarillo);font-weight:800}
+
+/* ═══ MAIN ═══ */
+#main{max-width:900px;margin:0 auto;padding:24px 16px;position:relative;z-index:1}
+
+/* ═══ CLASE HEADER ═══ */
+.clase-header{
+  border-radius:16px;padding:32px 28px;margin-bottom:24px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0D2444 0%,#1A3A6B 50%,#0D2444 100%);
+  color:#fff;box-shadow:0 8px 32px rgba(13,36,68,.4);
+}
+.clase-header::after{
+  content:'';position:absolute;right:-30px;top:-30px;width:180px;height:180px;
+  background:rgba(245,197,24,.08);border-radius:50%;
+}
+.clase-header::before{
+  content:'';position:absolute;right:60px;bottom:-40px;width:120px;height:120px;
+  background:rgba(245,197,24,.05);border-radius:50%;
+}
+.clase-header .tag{
+  font-size:11px;color:var(--amarillo);font-weight:800;text-transform:uppercase;
+  letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.clase-header .tag::before{content:'';display:block;width:24px;height:2px;background:var(--amarillo)}
+.clase-header h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.clase-header p{font-size:14px;opacity:.85;line-height:1.6}
+.clase-meta{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.clase-meta span{
+  font-size:12px;background:rgba(255,255,255,.12);
+  padding:5px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.15);
+}
+.clase-meta span b{color:var(--amarillo)}
+
+/* ═══ ACTIVIDAD ═══ */
+.actividad{
+  background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.07);
+  margin-bottom:16px;overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);transition:.2s;
+}
+.actividad:hover{box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.act-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+.act-badge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.act-header h3{font-size:15px;font-weight:700;flex:1;color:var(--negro)}
+.act-time{font-size:12px;color:#999;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.act-toggle{font-size:18px;color:#ccc;transition:.3s;margin-left:8px}
+.act-body{display:none;padding:20px;border-top:2px solid #F5F5F5}
+.act-body.open{display:block}
+.instruccion{
+  font-size:13px;color:#555;
+  background:linear-gradient(135deg,#f0f4ff,#e8f0fa);
+  border-left:4px solid var(--azul);
+  padding:12px 16px;border-radius:0 8px 8px 0;
+  margin-bottom:16px;line-height:1.7;
+}
+
+/* tipos */
+.badge-pretarea{background:#FFF3CD;color:#7A5500}
+.badge-input{background:#D1ECF1;color:#0c5460}
+.badge-analisis{background:#CCE5FF;color:#003d82}
+.badge-practica{background:#FFE5CC;color:#7a3800}
+.badge-tarea{background:#F8D7DA;color:#721c24}
+.badge-cierre{background:#D4EDDA;color:#155724}
+
+/* ═══ VIDEO WIDGET ═══ */
+.video-widget{
+  background:linear-gradient(135deg,#0D2444,#1A3A6B);
+  border-radius:14px;padding:0;margin:14px 0;
+  overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.video-header{
+  padding:14px 18px;background:rgba(0,0,0,.2);
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.video-header .dot{width:10px;height:10px;border-radius:50%}
+.video-header span{font-size:12px;color:#ccc;font-family:'Nunito',sans-serif}
+.video-header strong{color:var(--amarillo);font-size:13px}
+.video-embed-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.video-embed-wrap iframe,.video-embed-wrap video{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.video-nota{
+  padding:10px 16px;font-size:12px;color:rgba(255,255,255,.6);
+  font-style:italic;text-align:center;
+}
+
+/* ═══ AUDIO WIDGET ═══ */
+.audio-widget{
+  background:linear-gradient(135deg,#1B1B2F,#2C2C54);
+  border-radius:12px;padding:16px 20px;margin:12px 0;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.audio-info{display:flex;align-items:center;gap:14px}
+.audio-disco{
+  width:52px;height:52px;background:linear-gradient(135deg,#F5C518,#C0392B);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;animation:spin 4s linear infinite paused;
+  box-shadow:0 0 0 3px rgba(245,197,24,.3);
+}
+.audio-disco.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.audio-meta{flex:1}
+.audio-meta .titulo{font-weight:700;color:#fff;font-size:14px}
+.audio-meta .subtitulo{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px}
+.audio-player{width:100%;accent-color:var(--amarillo)}
+.audio-player audio{width:100%}
+.audio-tag{
+  display:inline-block;background:rgba(245,197,24,.15);color:var(--amarillo);
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;
+  border:1px solid rgba(245,197,24,.3);margin-top:4px;letter-spacing:.5px;
+}
+.audio-transcripcion{
+  background:rgba(255,255,255,.05);border-radius:8px;padding:12px 14px;
+  font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;
+  border-left:3px solid var(--amarillo);margin-top:4px;display:none;
+}
+.audio-transcripcion.visible{display:block}
+.btn-transcripcion{
+  background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);
+  padding:5px 12px;border-radius:8px;font-size:11px;cursor:pointer;
+  font-family:'Nunito',sans-serif;transition:.2s;
+}
+.btn-transcripcion:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* ═══ TEXTO AUTENTICO ═══ */
+.texto-autentico{
+  background:var(--crema);border-radius:12px;padding:20px 22px;
+  border:1px solid rgba(180,140,60,.25);margin:12px 0;
+  position:relative;overflow:hidden;
+}
+.texto-autentico::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--amarillo),var(--rojo),var(--azul));
+}
+.texto-autentico .fuente-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(26,58,107,.08);color:var(--azul);
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;
+  margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase;
+}
+.texto-autentico .titulo-texto{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  color:var(--azul);margin-bottom:10px;line-height:1.4;
+}
+.texto-autentico p{font-size:13.5px;line-height:1.85;color:#3D3D3D}
+.texto-autentico p + p{margin-top:10px}
+.texto-autentico .cita-pull{
+  font-family:'Playfair Display',serif;font-size:15px;font-style:italic;
+  color:var(--cafe);border-left:3px solid var(--amarillo);
+  padding:8px 14px;margin:12px 0;background:rgba(245,197,24,.06);border-radius:0 8px 8px 0;
+}
+
+/* ═══ COMPONENTS ═══ */
+.campo{
+  width:100%;padding:11px 14px;border:1.5px solid #DDE3EC;
+  border-radius:10px;font-size:14px;font-family:'Nunito',sans-serif;
+  resize:vertical;transition:.2s;background:#FAFCFF;color:var(--negro);
+}
+.campo:focus{outline:none;border-color:var(--azul);background:#fff;box-shadow:0 0 0 3px rgba(26,58,107,.1)}
+textarea.campo{min-height:80px}
+select.campo{cursor:pointer}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 20px;
+  border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:none;
+  transition:.2s;font-family:'Nunito',sans-serif;letter-spacing:.3px;
+}
+.btn-primary{background:linear-gradient(135deg,#1A3A6B,#2255A0);color:#fff;box-shadow:0 4px 12px rgba(26,58,107,.3)}
+.btn-primary:hover{background:linear-gradient(135deg,#0D2444,#1A3A6B);transform:translateY(-1px);box-shadow:0 6px 16px rgba(26,58,107,.35)}
+.btn-verde{background:linear-gradient(135deg,#1B7A3A,#27AE60);color:#fff;box-shadow:0 4px 12px rgba(27,122,58,.3)}
+.btn-verde:hover{background:linear-gradient(135deg,#155E2C,#1B7A3A);transform:translateY(-1px)}
+.btn-rojo{background:linear-gradient(135deg,#C0392B,#E74C3C);color:#fff;box-shadow:0 4px 12px rgba(192,57,43,.3)}
+.btn-rojo:hover{background:linear-gradient(135deg,#922B21,#C0392B);transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+.btn-outline:hover{background:var(--azul-claro)}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-amarillo{background:linear-gradient(135deg,#D4A017,var(--amarillo));color:#0D2444;box-shadow:0 4px 12px rgba(212,160,23,.3)}
+.btn-amarillo:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(212,160,23,.35)}
+
+label.etiqueta{display:block;font-size:13px;font-weight:700;color:var(--azul);margin-bottom:7px}
+.fila-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fila-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:600px){.fila-2,.fila-3{grid-template-columns:1fr}}
+
+.tabla-act{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;border-radius:10px;overflow:hidden}
+.tabla-act th{background:linear-gradient(135deg,#1A3A6B,#2255A0);color:#fff;padding:10px 14px;text-align:left;font-weight:700}
+.tabla-act td{padding:9px 14px;border-bottom:1px solid #EEE;vertical-align:top}
+.tabla-act tr:nth-child(even) td{background:#F8FAFF}
+.tabla-act td input,.tabla-act td select,.tabla-act td textarea{
+  width:100%;border:1px solid #DDE3EC;border-radius:6px;padding:6px 10px;
+  font-size:13px;font-family:'Nunito',sans-serif;background:#fff;
+}
+
+.chip{display:inline-block;padding:5px 14px;border-radius:20px;font-size:12px;margin:3px;cursor:pointer;border:1.5px solid var(--borde);transition:.2s;user-select:none;font-weight:600}
+.chip.sel{background:var(--azul);color:#fff;border-color:var(--azul)}
+.chip:hover:not(.sel){background:var(--azul-claro);border-color:var(--azul)}
+
+.alerta{padding:13px 17px;border-radius:10px;font-size:13px;margin:10px 0;line-height:1.7}
+.alerta-info{background:var(--azul-claro);border-left:4px solid var(--azul);color:#12326A}
+.alerta-exito{background:var(--verde-claro);border-left:4px solid var(--verde);color:#155724}
+.alerta-advertencia{background:#FFF3CD;border-left:4px solid var(--naranja);color:#6B4300}
+.alerta-error{background:#F8D7DA;border-left:4px solid var(--rojo);color:#721c24}
+
+.feedback-box{display:none;margin-top:10px}
+.feedback-box.visible{display:block}
+.progreso-barra{height:8px;background:#E0E0E0;border-radius:4px;overflow:hidden;margin:8px 0}
+.progreso-fill{height:100%;background:var(--verde);border-radius:4px;transition:.5s}
+
+.tarjeta{background:#FAFBFF;border-radius:10px;padding:16px;border:1px solid #E5EAF5;margin-bottom:12px}
+.tarjeta h4{font-size:13px;font-weight:700;color:var(--azul);margin-bottom:8px}
+
+.word-bank{background:linear-gradient(135deg,#EEF3FF,#E8F0FA);border-radius:10px;padding:14px;margin:10px 0;border:1px solid #D5E0F5}
+.word-bank p{font-size:12px;color:#5566AA;margin-bottom:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+.opcion-radio{display:block;padding:11px 16px;border:2px solid #E0E7F0;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px;transition:.2s;background:#fff}
+.opcion-radio:hover{background:var(--azul-claro);border-color:var(--azul)}
+.opcion-radio.correcta{background:var(--verde-claro);border-color:var(--verde);color:#155724}
+.opcion-radio.incorrecta{background:#F8D7DA;border-color:var(--rojo);color:#721c24}
+
+.completar-espacio{display:inline-block;min-width:120px;border-bottom:2.5px solid var(--azul);padding:2px 6px;margin:0 4px;font-size:14px;outline:none;color:var(--azul);font-family:'Nunito',sans-serif;background:transparent}
+.completar-espacio.correcto{border-color:var(--verde);color:var(--verde);background:#E4F5EC;border-radius:4px}
+.completar-espacio.incorrecto{border-color:var(--rojo);color:var(--rojo);background:#F8D7DA;border-radius:4px}
+
+.presentacion-card{
+  background:linear-gradient(135deg,#0D2444,#1A3A6B);
+  color:#fff;border-radius:14px;padding:22px;text-align:center;margin:14px 0;
+}
+.presentacion-card h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--amarillo);margin-bottom:8px}
+
+/* ═══ BARRA PROGRESO ═══ */
+#progreso-global{
+  background:linear-gradient(135deg,#0D2444,#1A3A6B);
+  border-top:2px solid var(--amarillo);padding:10px 20px;
+  position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:12px;z-index:99;
+}
+#progreso-global span{font-size:12px;color:rgba(255,255,255,.7);white-space:nowrap;font-weight:600}
+#progreso-global .barra{flex:1;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#progreso-global .fill{height:100%;background:var(--amarillo);border-radius:3px;transition:.5s}
+#progreso-global .pct{font-size:13px;font-weight:800;color:var(--amarillo);white-space:nowrap}
+body{padding-bottom:60px}
+
+/* ═══ TAREA FINAL ═══ */
+.tarea-banner{
+  background:linear-gradient(135deg,#C0392B,#8B0000);color:#fff;
+  border-radius:16px;padding:28px;margin-bottom:20px;text-align:center;
+  box-shadow:0 8px 28px rgba(192,57,43,.3);position:relative;overflow:hidden;
+}
+.tarea-banner::before{content:'🏆';position:absolute;right:20px;bottom:-10px;font-size:80px;opacity:.1}
+.tarea-banner h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--amarillo);margin-bottom:8px}
+.tarea-banner p{font-size:14px;opacity:.9;line-height:1.6}
+
+/* ═══ RUBRICAS ═══ */
+.rubrica-grid{display:grid;gap:10px;margin:10px 0}
+.rubrica-item{background:#FAFBFF;border-radius:10px;padding:14px;border:1px solid #E5EAF5}
+.rubrica-item label{display:block;font-size:13px;font-weight:700;color:var(--negro);margin-bottom:8px}
+.rubrica-stars{display:flex;gap:6px}
+.star{font-size:22px;cursor:pointer;transition:.2s;color:#DDD}
+.star.active{color:var(--amarillo)}
+.star:hover{transform:scale(1.25)}
+.rubrica-nivel{font-size:11px;color:#888;margin-top:4px;font-weight:600}
+
+/* ═══ DRAG ═══ */
+.drag-zona{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;background:#EEF3FF;border-radius:10px;border:2px dashed #C5D5F0;margin:8px 0}
+.drag-zona.drop-target{border-color:var(--azul);background:var(--azul-claro)}
+.drag-chip{
+  display:inline-block;padding:7px 15px;background:#fff;
+  border:1.5px solid var(--azul);border-radius:20px;font-size:13px;
+  cursor:grab;transition:.2s;user-select:none;font-weight:600;color:var(--azul);
+  box-shadow:0 2px 6px rgba(0,0,0,.07);
+}
+.drag-chip:active{cursor:grabbing;opacity:.7}
+.columna-drag{background:#fff;border-radius:10px;border:1px solid #E0E8F5;padding:14px;min-height:80px}
+.columna-drag h4{font-size:12px;font-weight:800;color:#6677AA;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.drop-col{min-height:60px;background:#F5F8FF;border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;border:2px dashed #C5D5F0}
+.drop-col.drop-target{border-color:var(--verde);background:var(--verde-claro)}
+
+/* ═══ TIMER ═══ */
+.timer{display:inline-flex;align-items:center;gap:8px;background:#EEF3FF;border-radius:10px;padding:10px 16px;font-size:14px;margin:10px 0;border:1px solid #D5E0F5}
+.timer-num{font-size:22px;font-weight:800;color:var(--azul);min-width:50px;text-align:center;font-family:'Playfair Display',serif}
+.timer.corriendo .timer-num{color:var(--rojo)}
+
+/* ═══ REGIONES ═══ */
+.regiones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.region-card{border-radius:12px;padding:18px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.25s;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.region-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.region-card.sel{border-color:var(--amarillo);box-shadow:0 0 0 3px rgba(245,197,24,.35)}
+.region-card .icon{font-size:30px;margin-bottom:10px}
+.region-card h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.region-card p{font-size:11px;opacity:.7}
+
+/* ═══ MATCH ═══ */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-item{padding:10px 14px;border-radius:10px;border:2px solid #E0E8F0;font-size:13px;cursor:pointer;transition:.2s;text-align:center;font-weight:600}
+.match-item.selected{border-color:var(--azul);background:var(--azul-claro)}
+.match-item.matched{background:var(--verde-claro);border-color:var(--verde);cursor:default;color:#155724}
+.match-item.error{background:#F8D7DA;border-color:var(--rojo);animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.seccion-titulo{
+  font-size:12px;font-weight:800;color:var(--azul);text-transform:uppercase;
+  letter-spacing:1px;margin:20px 0 12px;padding-bottom:6px;
+  border-bottom:2px solid var(--azul-claro);display:flex;align-items:center;gap:8px;
+}
+.seccion-titulo::before{content:'';display:block;width:3px;height:14px;background:var(--azul);border-radius:2px}
+
+.contador-palabras{font-size:11px;color:#999;text-align:right;margin-top:4px;font-weight:600}
+
+/* ═══ RADIO ═══ */
+.radio-studio{background:linear-gradient(135deg,#0D0D1A,#1a1a2e);border-radius:14px;padding:22px;color:#fff;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.radio-studio h4{color:var(--amarillo);margin-bottom:14px;font-size:16px;font-weight:800;font-family:'Playfair Display',serif}
+.radio-display{background:#060612;border-radius:10px;padding:16px;margin-bottom:14px;text-align:center}
+.radio-titulo{font-size:20px;font-weight:800;color:var(--amarillo);font-family:'Playfair Display',serif}
+.radio-subtitulo{font-size:12px;color:#aaa;margin-top:4px}
+.radio-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.radio-btn{background:#fff1;border:1px solid #fff3;color:#fff;padding:9px 22px;border-radius:20px;cursor:pointer;font-size:13px;transition:.2s;font-family:'Nunito',sans-serif;font-weight:700}
+.radio-btn:hover{background:#fff2}
+.radio-btn.active{background:var(--rojo);border-color:var(--rojo)}
+.ondas{display:flex;align-items:center;justify-content:center;gap:3px;height:30px;margin:10px 0}
+.onda{width:4px;background:var(--amarillo);border-radius:2px;animation:wave 1s ease-in-out infinite}
+.onda:nth-child(2){animation-delay:.1s;height:60%}
+.onda:nth-child(3){animation-delay:.2s;height:100%}
+.onda:nth-child(4){animation-delay:.3s;height:70%}
+.onda:nth-child(5){animation-delay:.4s;height:40%}
+@keyframes wave{0%,100%{transform:scaleY(0.5)}50%{transform:scaleY(1)}}
+.ondas.pausa .onda{animation:none;height:20%}
+
+/* ═══ AUTOEVALUACION ═══ */
+.auto-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;background:#F8FAFF;margin-bottom:8px;border:1px solid #E5EAF5}
+.auto-item label{flex:1;font-size:13px;font-weight:600}
+.semaforo{display:flex;gap:6px}
+.sem-btn{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.2s;font-size:0}
+.sem-verde{background:#E4F5EC;border-color:#CCC}
+.sem-ambar{background:#FFF9E6;border-color:#CCC}
+.sem-rojo-b{background:#FFF0F0;border-color:#CCC}
+.sem-btn.active.sem-verde{background:var(--verde);border-color:var(--verde)}
+.sem-btn.active.sem-ambar{background:var(--naranja);border-color:var(--naranja)}
+.sem-btn.active.sem-rojo-b{background:var(--rojo);border-color:var(--rojo)}
+
+/* ═══ BANDERA STRIP ═══ */
+.bandera-strip{
+  height:5px;background:linear-gradient(90deg,var(--amarillo) 0%,var(--amarillo) 40%,var(--azul) 40%,var(--azul) 65%,var(--rojo) 65%,var(--rojo) 100%);
+  border-radius:3px;margin-bottom:16px;
+}
+
+/* ═══ MAPA COLOMBIA DECORATIVO ═══ */
+.colombia-deco{
+  position:absolute;right:16px;top:14px;width:50px;opacity:.15;
+  font-size:50px;line-height:1;
+}
+
+/* Tooltips */
+.tip{position:relative;display:inline-block}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:5px 12px;border-radius:8px;font-size:11px;white-space:nowrap;z-index:10;pointer-events:none;font-family:'Nunito',sans-serif}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:600px){
+  #nav-top .logo{font-size:15px}
+  .clase-header h1{font-size:20px}
+  .clase-header{padding:22px 18px}
+  #main{padding:16px 12px}
+  .match-grid{grid-template-columns:1fr}
+  .video-widget{margin:10px -2px}
+  .btn{padding:9px 15px;font-size:13px}
+}
+
+/* ═══ SKELETON LOADER ═══ */
+.skel{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:skel-shimmer 1.5s infinite;border-radius:8px}
+@keyframes skel-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ═══ PILL BANDERA ═══ */
+.pill-co{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(90deg,#FFF3CD,#D1ECF1,#F8D7DA);
+  color:#333;font-size:11px;font-weight:700;padding:3px 10px;
+  border-radius:20px;border:1px solid rgba(0,0,0,.08);
+}
+
+/* ═══ VIDEO PLACEHOLDER / REAL ═══ */
+.video-placeholder{
+  background:linear-gradient(135deg,#0D2444,#1A3A6B);
+  border-radius:12px;padding:24px;text-align:center;
+  color:#fff;cursor:pointer;transition:.2s;margin:12px 0;
+  border:2px solid rgba(245,197,24,.3);
+}
+.video-placeholder:hover{border-color:var(--amarillo);background:linear-gradient(135deg,#0D2444,#2255A0)}
+.video-placeholder .play-icon{
+  width:60px;height:60px;background:var(--amarillo);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin:0 auto 12px;box-shadow:0 4px 16px rgba(245,197,24,.4);
+  transition:.2s;
+}
+.video-placeholder:hover .play-icon{transform:scale(1.1)}
+.video-placeholder h4{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--amarillo)}
+.video-placeholder p{font-size:12px;opacity:.75;line-height:1.5}
+.video-placeholder .etiqueta-co{
+  display:inline-block;background:var(--rojo);color:#fff;
+  font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;margin-top:8px;
+  letter-spacing:.5px;
+}
+</style>
+</head>
+<body>
+
+<div id="nav">
+  <div id="nav-top">
+    <div class="logo">🇨🇴 Colombia en el corazón <span>— ELE B1</span></div>
+    <span class="nivel">B1</span>
+  </div>
+  <div id="nav-clases">
+    <button class="cls-btn active" onclick="irClase(0)">🌎 Clase 1</button>
+    <button class="cls-btn" onclick="irClase(1)">🎭 Clase 2</button>
+    <button class="cls-btn" onclick="irClase(2)">🍽️ Clase 3</button>
+    <button class="cls-btn" onclick="irClase(3)">🎵 Clase 4</button>
+    <button class="cls-btn" onclick="irClase(4)">🏆 Tarea Final</button>
+  </div>
+</div>
+
+<div id="main"></div>
+
+<div id="progreso-global">
+  <span>📊 Progreso:</span>
+  <div class="barra"><div class="fill" id="prog-fill" style="width:0%"></div></div>
+  <span class="pct" id="prog-pct">0%</span>
+</div>
+
+<script>
+// ── PRELOAD VOCES TTS ──────────────────────────────────────────────────────
+// La API de síntesis de voz necesita que las voces se carguen de forma asíncrona
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices(); // primer llamado para inicializar
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// ── ESTADO GLOBAL ──────────────────────────────────────────────────────────
+const estado = {clase:0, completadas:{}, respuestas:{}};
+
+function guardar(k,v){estado.respuestas[k]=v}
+
+// ── HELPERS MULTIMEDIA ─────────────────────────────────────────────────────
+
+// IDs de YouTube VERIFICADOS (busca el ID real al abrir desde el botón)
+const YT_VIDEOS = {
+  colombia_en_5:     { id: 'colombia10datos.mp4', titulo: '....', canal: 'GTravel Idea' },
+  regiones:          { id: 'imperfectoindefinido.mp4', titulo: 'pretérito imperfecto e indefinido', canal: 'Clarabordateaching' },
+  carnaval:          { id: 'historiadelcarnaval.mp4', titulo: 'Historia del carnaval de Barranquilla', canal: 'Prensa Asamblea BID 2021' },
+  bandeja_paisa:     { id: 'platostipicos.mp4', titulo: 'Conoce PLATOS típicos de COLOMBIA ', canal: '@Nutritivosnack' },
+  vallenato:         { id: 'Historiadelvallenato.mp4', titulo: '¿Qué es el vallenato? A lomo de mula - Teatropedia', canal: 'Teatro Mayor Julio Mario Santo Domingo' },
+  musicas:           { id: 'TrNkrkWMOiQ', titulo: 'Músicas colombianas — identidad y ritmo', canal: 'Ministerio de Cultura' },
+  colombia_travel:   { id: 'visitarcolombia.mp4', titulo: 'Por qué deberías visitar COLOMBIA?', canal: '@hiramsantos.' },
+};
+
+function videoYT(key, titulo, descripcion, acento='') {
+  const vid = YT_VIDEOS[key] || {};
+  const id = vid.id || '';
+  const busqueda = encodeURIComponent(titulo);
+  return `
+  <div class="video-widget">
+    <div class="video-header">
+      <div class="dot" style="background:#FF5F57"></div>
+      <div class="dot" style="background:#FEBC2E"></div>
+      <div class="dot" style="background:#28C840"></div>
+      <strong>▶ ${titulo}</strong>
+      ${acento ? `<span style="margin-left:auto;font-size:11px">🎙️ ${acento}</span>` : ''}
+    </div>
+    <div class="video-embed-wrap" id="vwrap_${key}">
+      <video controls>
+        <source src="videos/${id}" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-nota" id="vnota_${key}">
+      📌 ${descripcion} · 
+      <a href="https://www.youtube.com/results?search_query=${busqueda}" target="_blank" 
+         style="color:var(--amarillo);font-weight:700;text-decoration:none">
+        🔍 Buscar en YouTube si el video no carga
+      </a>
+    </div>
+  </div>`;
+}
+
+// ── TTS con Web Speech API ─────────────────────────────────────────────────
+// Extrae solo el texto hablable de la transcripción (sin HTML)
+function extraerTextoHablable(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  // Quitar las etiquetas <b> de hablante y dejar solo el texto de los diálogos
+  return tmp.innerText.replace(/\n+/g,' ').replace(/\s+/g,' ').trim();
+}
+
+let ttsActivo = null; // utterance activo
+
+function ttsPlay(id) {
+  const btn = document.getElementById('tts_btn_'+id);
+  const disco = document.getElementById('disco_'+id);
+
+  // Si ya hay algo sonando, detenerlo
+  if (ttsActivo) {
+    window.speechSynthesis.cancel();
+    ttsActivo = null;
+    document.querySelectorAll('.tts-play-btn').forEach(b => {
+      b.textContent = '▶ Escuchar';
+      b.style.background = 'rgba(245,197,24,.2)';
+    });
+    document.querySelectorAll('.audio-disco').forEach(d => d.classList.remove('playing'));
+    if (btn && btn.dataset.myid === id) return; // era este mismo: solo pausar
+  }
+
+  const transc = document.getElementById('transc_'+id);
+  if (!transc) return;
+  const texto = extraerTextoHablable(transc.innerHTML);
+  if (!texto) return;
+
+  const utter = new SpeechSynthesisUtterance(texto);
+  utter.lang = 'es-CO';  // Español Colombia
+  utter.rate = 0.92;
+  utter.pitch = 1.05;
+
+  // Buscar voz en español
+  const voces = window.speechSynthesis.getVoices();
+  const vozCO = voces.find(v => v.lang === 'es-CO') ||
+                voces.find(v => v.lang === 'es-MX') ||
+                voces.find(v => v.lang === 'es-ES') ||
+                voces.find(v => v.lang.startsWith('es'));
+  if (vozCO) utter.voice = vozCO;
+
+  utter.onstart = () => {
+    if (btn) { btn.textContent = '⏹ Detener'; btn.style.background = 'rgba(192,57,43,.4)'; }
+    if (disco) disco.classList.add('playing');
+    ttsActivo = utter;
+  };
+  utter.onend = utter.onerror = () => {
+    if (btn) { btn.textContent = '▶ Escuchar'; btn.style.background = 'rgba(245,197,24,.2)'; }
+    if (disco) disco.classList.remove('playing');
+    ttsActivo = null;
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function audioWidget(emoji, titulo, subtitulo, transcripcion, tag='Audio cultural', audioUrl='') {
+  const id = 'aud_' + Math.random().toString(36).substr(2,6);
+  const ttsDisp = 'speechSynthesis' in window;
+  return `
+  <div class="audio-widget">
+    <div class="audio-info">
+      <div class="audio-disco" id="disco_${id}">${emoji}</div>
+      <div class="audio-meta">
+        <div class="titulo">${titulo}</div>
+        <div class="subtitulo">${subtitulo}</div>
+        <span class="audio-tag">${tag}</span>
+      </div>
+    </div>
+    <div class="audio-player" style="margin-top:10px">
+      ${audioUrl
+        ? `<audio controls style="width:100%;accent-color:#F5C518"
+             onplay="document.getElementById('disco_${id}').classList.add('playing')"
+             onpause="document.getElementById('disco_${id}').classList.remove('playing')">
+            <source src="${audioUrl}" type="audio/mpeg">
+          </audio>`
+        : `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            ${ttsDisp ? `
+            <button id="tts_btn_${id}" class="tts-play-btn" data-myid="${id}"
+              onclick="ttsPlay('${id}')"
+              style="background:rgba(245,197,24,.2);border:1.5px solid rgba(245,197,24,.5);
+                     color:#F5C518;padding:9px 18px;border-radius:20px;cursor:pointer;
+                     font-size:13px;font-family:'Nunito',sans-serif;font-weight:700;
+                     transition:.2s;display:flex;align-items:center;gap:6px">
+              ▶ Escuchar
+            </button>
+            <span style="font-size:11px;color:rgba(255,255,255,.4)">
+              🎙️ Síntesis de voz en español · Activa el sonido
+            </span>` : `
+            <span style="font-size:12px;color:rgba(255,255,255,.4)">
+              🎧 Tu navegador no soporta síntesis de voz. Lee la transcripción.
+            </span>`}
+          </div>`
+      }
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px">
+      <button class="btn-transcripcion" onclick="toggleTransc('${id}')">📄 Ver / ocultar transcripción</button>
+    </div>
+    <div class="audio-transcripcion" id="transc_${id}">${transcripcion}</div>
+  </div>`;
+}
+
+function toggleTransc(id) {
+  const el = document.getElementById('transc_'+id);
+  el.classList.toggle('visible');
+}
+
+function ytFallback(key, busqueda) {
+  const wrap = document.getElementById('vwrap_'+key);
+  if (!wrap) return;
+  wrap.innerHTML = `
+    <div style="background:linear-gradient(135deg,#0D1A33,#0D2444);padding:28px 20px;text-align:center;border-radius:0 0 12px 12px">
+      <div style="font-size:36px;margin-bottom:10px">▶️</div>
+      <p style="color:#fff;font-size:14px;margin-bottom:14px;opacity:.85">
+        El video no se pudo cargar automáticamente.<br>Ábrelo directamente en YouTube:
+      </p>
+      <a href="https://www.youtube.com/results?search_query=${busqueda}" target="_blank"
+         style="background:var(--rojo);color:#fff;padding:10px 22px;border-radius:10px;
+                text-decoration:none;font-weight:700;font-size:13px;font-family:'Nunito',sans-serif">
+        🔍 Buscar en YouTube
+      </a>
+    </div>`;
+}
+
+function textoAutentico(fuente, titulo, cuerpo, citaPull='') {
+  return `
+  <div class="texto-autentico">
+    <span class="fuente-badge">📰 ${fuente}</span>
+    <div class="titulo-texto">${titulo}</div>
+    ${citaPull ? `<div class="cita-pull">${citaPull}</div>` : ''}
+    ${cuerpo}
+  </div>`;
+}
+
+// ── DATOS DE CLASES ────────────────────────────────────────────────────────
+const clases = [
+
+// ════════════════════ CLASE 1 ════════════════════
+{
+  num:1, titulo:"Colombia existe más allá del café",
+  objetivo:"Activar conocimientos previos sobre Colombia y superar estereotipos mediante el contraste cultural",
+  tiempo:"2 horas · 120 min",
+  actividades:[
+    {
+      tipo:"Pre-tarea", titulo:"¿Qué sabes de Colombia?", tiempo:"20 min",
+      contenido: () => {
+        const palabras = ["café","cumbia","vallenato","Cartagena","biodiversidad","arepas","García Márquez","Carnaval","Shakira","selvas","paz","fútbol"];
+        const id = "act1";
+        return `
+          <div class="instruccion">📌 Clasifica cada palabra en la columna que corresponda según tu opinión. ¡Algunas pueden ir en las dos columnas! Luego comparte con un/a compañero/a.</div>
+          ${videoYT('colombia_en_5',
+            'Colombia: mucho más que café',
+            '10 Datos que NO sabias de COLOMBIA 🇨🇴 en 2 minutos! — GTravel Idea. Mira este video antes de comenzar. ¿Qué imágenes te sorprenden?',
+            'Acento neutro'
+          )}
+          <div class="word-bank">
+            <p>🗂 Palabras para clasificar</p>
+            <div id="banco-${id}" style="display:flex;flex-wrap:wrap;gap:8px">
+              ${palabras.map(p=>`<span class="drag-chip" draggable="true" data-word="${p}">${p}</span>`).join('')}
+            </div>
+          </div>
+          <div class="fila-2" style="margin-top:14px">
+            <div class="columna-drag">
+              <h4>🤔 Lo que asocio con Colombia</h4>
+              <div class="drop-col" id="col-A-${id}" data-col="A"></div>
+            </div>
+            <div class="columna-drag">
+              <h4>😮 Lo que me sorprende de Colombia</h4>
+              <div class="drop-col" id="col-B-${id}" data-col="B"></div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="etiqueta">✏️ Reflexión: ¿Hay estereotipos entre estas palabras? ¿Cuáles?</label>
+            <textarea class="campo" rows="3" placeholder="Escribe tu reflexión aquí..." oninput="guardar('ref-${id}',this.value)"></textarea>
+          </div>
+          <button class="btn btn-primary" style="margin-top:12px" onclick="completarAct(0,0)">✅ Actividad completada</button>
+        `;
+      }
+    },
+    {
+      tipo:"Input", titulo:"Las regiones de Colombia — Lectura auténtica", tiempo:"35 min",
+      contenido: () => `
+        <div class="instruccion">📖 Lee el texto adaptado de fuentes reales sobre las regiones de Colombia. Responde las preguntas y completa la tabla.</div>
+        ${textoAutentico(
+          'Adaptado de Mincultura / ProColombia',
+          'Las seis regiones de Colombia: un país dentro de un país',
+          `<p>Colombia es uno de los países más diversos del mundo, no solo en biodiversidad sino también en culturas y tradiciones. Sus regiones naturales son <b>completamente distintas entre sí</b>, como si fueran seis países en uno.</p>
+           <p>La <b>Costa Caribe</b>, donde nació el vallenato y se celebra el famoso Carnaval de Barranquilla, es reconocida por su gente cálida, su música vibrante y platos como el sancocho de gallina y el arroz con coco. La influencia africana, indígena y española se mezclan aquí de forma única.</p>
+           <p>El <b>Región Insular</b>, con una belleza marina, playas y paisajes paradisíacos, las islas que forman parte de Colombia son destinos auténticos del país, el turismo es su principal motor económico.</p>
+           <p>La <b>Región Andina</b>, en el centro del país, alberga ciudades como Bogotá, Medellín y Manizales. Es el corazón económico e histórico. El plato emblema es la bandeja paisa: frijoles, arroz, chicharrón, carne molida, chorizo, aguacate y huevo.</p>
+           <p>El <b>Pacífico</b> es una de las regiones con mayor diversidad étnica de América Latina. Su música, la chirimía y el currulao, tiene raíces africanas profundas y hoy es parte del Patrimonio Cultural de la Nación.</p>
+           <p>La <b>Amazonía y la Orinoquía</b> son regiones de naturaleza salvaje. Los Llanos tienen su propia música —el joropo— y tradiciones únicas como el coleo.</p>`,
+          '"Colombia no es un país, son muchos países en uno." — frase popular colombiana'
+        )}
+        <div class="seccion-titulo">📝 Completa la tabla</div>
+        <table class="tabla-act">
+          <thead><tr><th>Región</th><th>Rasgo cultural</th><th>Comida típica</th><th>Música</th></tr></thead>
+          <tbody>
+            ${["Costa Caribe","Región Insular","Región Andina","Pacífico","Orinoquía / Llanos"].map(r=>`
+              <tr>
+                <td><b>${r}</b></td>
+                <td><input type="text" placeholder="..." oninput="guardar('tabla-${r}-cultura',this.value)"></td>
+                <td><input type="text" placeholder="..." oninput="guardar('tabla-${r}-comida',this.value)"></td>
+                <td><input type="text" placeholder="..." oninput="guardar('tabla-${r}-musica',this.value)"></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+        <div class="seccion-titulo">💬 Preguntas de comprensión</div>
+        ${[
+          "¿En qué región nació el vallenato?",
+          "¿Qué es la bandeja paisa y de dónde es?",
+          "¿Qué región tiene mayor presencia afrodescendiente?",
+          "¿Qué música es típica de los Llanos?"
+        ].map((q,i)=>`
+          <div style="margin-bottom:12px">
+            <label class="etiqueta">${i+1}. ${q}</label>
+            <input class="campo" type="text" placeholder="Tu respuesta..." oninput="guardar('comp1-${i}',this.value)">
+          </div>`).join('')}
+        <div class="seccion-titulo">🌍 Reflexión intercultural</div>
+        <label class="etiqueta">¿Existe una diversidad regional similar en tu país? Describe brevemente.</label>
+        <textarea class="campo" rows="3" placeholder="En mi país también existe..." oninput="guardar('refl-clase1',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(0,1)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Análisis lingüístico", titulo:"Indefinido vs. Imperfecto", tiempo:"25 min",
+      contenido: () => {
+        const ejercicios = [
+          {frase:"Cuando ___ (ser/yo) niño/a, mi abuela me ___ (contar) historias.",sols:["era","contaba"],tipo:"dos"},
+          {frase:"El año pasado ___ (visitar/yo) Cartagena por primera vez.",sols:["visité"],tipo:"uno"},
+          {frase:"Antes, la cumbia ___ (tocarse) solo en la costa.",sols:["se tocaba"],tipo:"uno"},
+          {frase:"Mientras ___ (comer/nosotros) sancocho, ___ (empezar) a llover.",sols:["comíamos","empezó"],tipo:"dos"},
+          {frase:"Carlos Vives ___ (nacer) en Santa Marta y ___ (comenzar) su carrera en los 90.",sols:["nació","comenzó"],tipo:"dos"},
+        ];
+        return `
+          <div class="instruccion">📚 Observa los ejemplos y completa los espacios. ¡Piensa en el uso antes de escribir!</div>
+          ${videoYT('regiones',
+            'Pretérito indefinido e imperfecto — ejemplos colombianos',
+            'Video con ejemplos en contexto colombiano. Toma notas mientras lo ves.',
+            'Acento colombiano neutro'
+          )}
+          <div class="tarjeta" style="background:var(--azul-claro);border:1px solid #B8CFF0">
+            <h4>📌 Recuerda:</h4>
+            <div class="fila-2" style="margin-top:8px">
+              <div style="background:#fff;border-radius:8px;padding:12px;border-left:3px solid var(--azul)">
+                <b style="color:var(--azul)">IMPERFECTO</b>
+                <ul style="font-size:13px;margin-top:6px;padding-left:16px;line-height:1.9;color:#444">
+                  <li>Costumbres pasadas habituales</li>
+                  <li>Descripción del pasado</li>
+                  <li>Acción de fondo</li>
+                </ul>
+              </div>
+              <div style="background:#fff;border-radius:8px;padding:12px;border-left:3px solid var(--rojo)">
+                <b style="color:var(--rojo)">INDEFINIDO</b>
+                <ul style="font-size:13px;margin-top:6px;padding-left:16px;line-height:1.9;color:#444">
+                  <li>Acción puntual y terminada</li>
+                  <li>Primera vez / único momento</li>
+                  <li>Acción que interrumpe</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="seccion-titulo">✏️ Completa las frases</div>
+          <div id="ejercicios-verbos"></div>
+          <button class="btn btn-verde" style="margin-top:12px" onclick="corregirVerbos()">🔍 Corregir</button>
+          <div id="fb-verbos" class="feedback-box"></div>
+          <div class="seccion-titulo" style="margin-top:18px">💭 Justifica tu elección</div>
+          <label class="etiqueta">Elige una frase y explica por qué usaste ese tiempo verbal:</label>
+          <textarea class="campo" rows="3" placeholder="En la frase 1 usé el imperfecto porque..." oninput="guardar('justif-verbos',this.value)"></textarea>
+          <button class="btn btn-primary" style="margin-top:12px" onclick="completarAct(0,2)">✅ Actividad completada</button>
+          <script>
+            const ejs = ${JSON.stringify(ejercicios)};
+            const cont = document.getElementById('ejercicios-verbos');
+            ejs.forEach((e,i)=>{
+              const parts = e.frase.split('___');
+              let html = '<div style="margin-bottom:14px;font-size:14px;line-height:2.2;background:#FAFBFF;border-radius:8px;padding:10px 14px;border:1px solid #E5EAF5">';
+              parts.forEach((p,j)=>{
+                html += p;
+                if(j<parts.length-1) html += \`<input class="completar-espacio" id="v-\${i}-\${j}" data-sol="\${e.sols[j]||''}" placeholder="..." style="width:120px">\`;
+              });
+              html += '</div>';
+              cont.innerHTML += html;
+            });
+          <\/script>
+        `;
+      }
+    },
+    {
+      tipo:"Práctica comunicativa", titulo:"Debate: ¿Tradición o modernidad?", tiempo:"30 min",
+      contenido: () => `
+        <div class="instruccion">🗣️ Escucha el fragmento de un programa de radio barranquillero. Luego participa en el debate.</div>
+        ${audioWidget('📻','Debate en Radio Nacional de Colombia','Fragmento: ¿Debemos modernizar el Carnaval?',
+          `<p><b>Locutor (acento costeño):</b> "Bueno, y eso es exactamente lo que nos preguntamos hoy, ¿verdad? ¿El Carnaval necesita WiFi o necesita tradición? Tenemos dos invitados que tienen posturas muy distintas."</p>
+           <p><b>Invitada 1 (Barranquilla):</b> "Mire, yo creo que el Carnaval es vivo, chico. Siempre se ha adaptado. La cumbia se mezcló con jazz en los 50s, y nadie dijo nada. Hoy se mezcla con urbano. ¡Eso es Colombia!"</p>
+           <p><b>Invitado 2 (Barranquilla):</b> "No, no, espérate. Una cosa es evolucionar y otra es perder la identidad. La marimonda, el Congo, la cumbia — eso tiene 200 años. Si metemos reggaetón, ¿eso qué es?"</p>`,
+          '🇨🇴 Acento barranquillero auténtico'
+        )}
+        <div class="presentacion-card">
+          <h3>❓ Pregunta del debate</h3>
+          <p style="font-size:15px;margin-top:8px;opacity:.9">"¿El Carnaval de Barranquilla debe incorporar elementos modernos o debe mantenerse completamente tradicional?"</p>
+        </div>
+        <div class="seccion-titulo">1️⃣ Elige tu posición</div>
+        <div class="fila-2">
+          <div class="opcion-radio" id="pos-moderna" onclick="elegirPosicion('moderna')" style="text-align:center;padding:16px">
+            <b style="color:var(--verde)">✅ A favor de modernizarse</b>
+            <p style="font-size:12px;margin-top:4px;color:#666">El Carnaval debe evolucionar con la sociedad</p>
+          </div>
+          <div class="opcion-radio" id="pos-tradicional" onclick="elegirPosicion('tradicional')" style="text-align:center;padding:16px">
+            <b style="color:var(--rojo)">🏛️ A favor de la tradición</b>
+            <p style="font-size:12px;margin-top:4px;color:#666">El Carnaval debe preservar sus raíces</p>
+          </div>
+        </div>
+        <div class="seccion-titulo">2️⃣ Prepara 3 argumentos</div>
+        ${[1,2,3].map(n=>`
+          <div style="margin-bottom:10px">
+            <label class="etiqueta">Argumento ${n}:</label>
+            <textarea class="campo" rows="2" placeholder="Creo que... / Me parece que... / Lo que más me preocupa es..." oninput="guardar('arg-${n}',this.value)"></textarea>
+          </div>`).join('')}
+        <div class="seccion-titulo">3️⃣ Responde al argumento contrario</div>
+        <div class="tarjeta" style="background:#FFF9E6;border:1px solid #FFD580">
+          <h4 style="color:var(--naranja)">💬 Argumento del otro lado:</h4>
+          <p style="font-size:13px;margin-top:6px;font-style:italic" id="arg-contrario">"Aunque el Carnaval tiene raíces históricas, las nuevas generaciones necesitan identificarse con él. Si no se adapta, perderá participantes jóvenes."</p>
+        </div>
+        <div style="margin-top:10px">
+          <label class="etiqueta">Tu respuesta (usa: aunque, sin embargo, a pesar de...):</label>
+          <textarea class="campo" rows="3" placeholder="Entiendo ese argumento, sin embargo creo que..." oninput="guardar('resp-contrario',this.value)"></textarea>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(0,3)">✅ Debate completado</button>
+      `
+    },
+    {
+      tipo:"Cierre", titulo:"Escritura rápida", tiempo:"10 min",
+      contenido: () => `
+        <div class="instruccion">✍️ Escribe 4-5 oraciones usando lo que aprendiste hoy sobre Colombia y sus regiones.</div>
+        <div class="alerta-info alerta">💡 Usa: "Antes pensaba que... Ahora sé que... / Lo que más me sorprendió fue..."</div>
+        <textarea class="campo" rows="6" placeholder="Antes pensaba que Colombia era solo... Ahora sé que tiene 6 regiones muy distintas. Lo que más me sorprendió fue..." oninput="contarPalabras(this,'cw-clase1');guardar('cierre-clase1',this.value)"></textarea>
+        <div class="contador-palabras" id="cw-clase1">0 palabras</div>
+        <button class="btn btn-rojo" style="margin-top:12px" onclick="completarAct(0,4);mostrarConfeti()">🎉 ¡Terminar Clase 1!</button>
+      `
+    }
+  ]
+},
+
+// ════════════════════ CLASE 2 ════════════════════
+{
+  num:2, titulo:"El Carnaval de Barranquilla: el alma del Caribe",
+  objetivo:"Comprender la dimensión cultural del Carnaval y expresar opiniones y contrastes temporales",
+  tiempo:"2 horas · 120 min",
+  actividades:[
+    {
+      tipo:"Pre-tarea", titulo:"Fiestas del mundo", tiempo:"20 min",
+      contenido: () => `
+        <div class="instruccion">🎊 Antes de conocer el Carnaval de Barranquilla, piensa en las fiestas importantes de tu cultura.</div>
+        <div class="fila-2">
+          <div>
+            <label class="etiqueta">¿Cuál es la fiesta más importante de tu país/región?</label>
+            <input class="campo" placeholder="Nombre de la fiesta..." oninput="guardar('fiesta-nombre',this.value)">
+          </div>
+          <div>
+            <label class="etiqueta">¿En qué época del año se celebra?</label>
+            <input class="campo" placeholder="Mes o época..." oninput="guardar('fiesta-epoca',this.value)">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label class="etiqueta">¿Por qué es importante para tu cultura? (2-3 razones)</label>
+          <textarea class="campo" rows="3" placeholder="Es importante porque..." oninput="guardar('fiesta-razon',this.value)"></textarea>
+        </div>
+        <div class="seccion-titulo">🤔 Reflexión previa</div>
+        <label class="etiqueta">¿Qué sabes del Carnaval de Barranquilla? Marca lo que ya conoces:</label>
+        <div style="margin-top:8px">
+          ${["Es Patrimonio de la Humanidad (UNESCO)","Se celebra en febrero","Dura 4 días","Incluye disfraces y comparsas","La reina del Carnaval es muy importante","La marimonda es un personaje cómico"].map((it,i)=>`
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:10px;cursor:pointer;padding:8px 12px;background:#FAFBFF;border-radius:8px;border:1px solid #E5EAF5">
+              <input type="checkbox" onchange="guardar('carnaval-prev-${i}',this.checked)" style="width:16px;height:16px;accent-color:var(--azul)">
+              ${it}
+            </label>`).join('')}
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(1,0)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Input", titulo:"Testimonio auténtico: la voz de una barranquillera", tiempo:"35 min",
+      contenido: () => `
+        <div class="instruccion">🎙️ Lee y escucha el testimonio de Valentina, una barranquillera, sobre el Carnaval. Este es un texto adaptado de testimonios reales recogidos por El Heraldo de Barranquilla.</div>
+        ${audioWidget('🎤',
+          'Valentina Ospina, 32 años — Barranquilla',
+          'Testimonio sobre el Carnaval (texto adaptado de El Heraldo)',
+          `<p><em>Con acento costeño barranquillero:</em></p>
+           <p>"El Carnaval es nuestra alma, chico. Yo crecía viendo a mi mamá coser los disfraces de la marimonda desde octubre. Toda la familia participaba: los tíos tocaban la caja, las primas bailaban en las comparsas, y mi abuela preparaba la música desde el amanecer.</p>
+           <p>Creo que la gente de afuera no entiende lo que significa para nosotros. No es solo una fiesta. Es nuestra historia. Es la mezcla de lo africano, lo indígena y lo español que somos. Cuando sale la comparsa a la calle, te da un orgullo... no sé, como si Colombia entera estuviera bailando.</p>
+           <p>Lo que más me impresiona cada año es la cantidad de personas que participan sin que nadie les pague. Aunque es muy cansado — ensayamos durante meses — vale la pena cada segundo. El día que muera Joselito, lloro de verdad, porque sé que el Carnaval terminó y habrá que esperar otro año."</p>`,
+          '🇨🇴 Acento barranquillero'
+        )}
+        ${textoAutentico(
+          'Adaptado de El Heraldo de Barranquilla',
+          '¿Qué es el Carnaval de Barranquilla?',
+          `<p>El <b>Carnaval de Barranquilla</b> es una festividad declarada <b>Patrimonio Oral e Inmaterial de la Humanidad</b> por la UNESCO en 2003. Se celebra cada año en febrero, cuatro días antes del miércoles de ceniza, y es considerado el segundo carnaval más importante del mundo después del de Río de Janeiro.</p>
+           <p>Sus raíces vienen de la mezcla de tres culturas: la <b>africana</b> (los ritmos de los tambores y el baile), la <b>indígena</b> (los disfraces de animales y la naturaleza) y la <b>española</b> (la estructura festiva y algunos instrumentos). Esta fusión única es lo que lo hace tan especial.</p>
+           <p>El evento más famoso es la <b>Batalla de Flores</b>, el desfile inaugural donde carrozas y comparsas recorren el centro de la ciudad. La figura más importante es la <b>Reina del Carnaval</b>, elegida cada año como embajadora de la festividad.</p>`,
+          '"El que lo vive es quien lo goza" — dicho popular del Carnaval'
+        )}
+        <div class="seccion-titulo">📖 Vocabulario del texto</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:14px">
+          ${[
+            ["marimonda","personaje cómico del Carnaval"],
+            ["comparsa","grupo que desfila bailando"],
+            ["Joselito","personaje que 'muere' al final del Carnaval"],
+            ["caja","tambor típico vallenato"],
+            ["Batalla de Flores","desfile inaugural"],
+          ].map(([w,d])=>`
+            <div style="background:#fff;border-radius:8px;padding:10px 14px;border:1px solid #E5EAF5;box-shadow:0 2px 6px rgba(0,0,0,.04)">
+              <b style="color:var(--azul);font-size:13px">${w}</b>
+              <p style="font-size:12px;color:#777;margin-top:3px;line-height:1.5">${d}</p>
+            </div>`).join('')}
+        </div>
+        <div class="seccion-titulo">✅ Comprensión</div>
+        ${[
+          {q:"¿Cómo se sentía Valentina durante el Carnaval?",opt:["Cansada y aburrida","Orgullosa y emocionada","Indiferente","Confundida"],c:1},
+          {q:"¿Qué hacía la familia de Valentina en el Carnaval?",opt:["Solo miraban desde casa","Cada uno participaba de forma diferente","Solo tocaban música","Preparaban comida"],c:1},
+          {q:"¿Qué representa el Carnaval según Valentina?",opt:["Solo entretenimiento","La mezcla cultural de Colombia","Una fiesta religiosa","Una tradición europea"],c:1},
+        ].map((item,i)=>`
+          <div style="margin-bottom:14px">
+            <label class="etiqueta">${i+1}. ${item.q}</label>
+            ${item.opt.map((o,j)=>`
+              <div class="opcion-radio" onclick="verificarOpcion(this,${j},${item.c},'q2-${i}')">${o}</div>`).join('')}
+          </div>`).join('')}
+        <div class="seccion-titulo">🌍 Comparación intercultural</div>
+        <label class="etiqueta">¿Qué aspectos del Carnaval se parecen a una fiesta de tu cultura?</label>
+        <textarea class="campo" rows="3" placeholder="Se parece a... porque... Sin embargo, es diferente en..." oninput="guardar('comp-carnaval',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(1,1)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Análisis lingüístico", titulo:"Estructuras para opinar", tiempo:"25 min",
+      contenido: () => {
+        const estructuras = [
+          "Creo que el Carnaval es más que una fiesta, es nuestra identidad.",
+          "Me parece que la gente de fuera no entiende lo que significa para nosotros.",
+          "Lo que más me impresiona es la cantidad de personas que participan.",
+          "Aunque es muy cansado, vale la pena cada segundo.",
+          "En mi opinión, el Carnaval debería ser más conocido en el mundo.",
+        ];
+        const practica = [
+          {inicio:"Lo que más me llama la atención del Carnaval es", key:"op1"},
+          {inicio:"Creo que las fiestas tradicionales son importantes porque", key:"op2"},
+          {inicio:"Me parece que en mi país, a diferencia de Colombia,", key:"op3"},
+          {inicio:"Aunque no he ido al Carnaval,", key:"op4"},
+        ];
+        return `
+          <div class="instruccion">💬 Aprende a expresar opiniones. Estas estructuras vienen del texto de Valentina.</div>
+          <div class="tarjeta" style="background:var(--azul-claro);border:1px solid #B8CFF0">
+            <h4>📌 Estructuras de opinión del testimonio</h4>
+            <div style="margin-top:10px">
+              ${estructuras.map((e,i)=>`
+                <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+                  <span style="background:var(--azul);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px">${i+1}</span>
+                  <p style="font-size:13px;line-height:1.7;font-style:italic;color:#2D3D6A">"${e}"</p>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="seccion-titulo">✏️ Practica: completa con tu opinión</div>
+          ${practica.map((p,i)=>`
+            <div style="margin-bottom:12px">
+              <label class="etiqueta">${i+1}. ${p.inicio}...</label>
+              <textarea class="campo" rows="2" placeholder="Completa la frase con tu opinión..." oninput="guardar('${p.key}',this.value)"></textarea>
+            </div>`).join('')}
+          <button class="btn btn-primary" style="margin-top:12px" onclick="completarAct(1,2)">✅ Actividad completada</button>
+        `;
+      }
+    },
+    {
+      tipo:"Práctica comunicativa", titulo:"Debate: ¿El Carnaval debe modernizarse?", tiempo:"30 min",
+      contenido: () => `
+        <div class="instruccion">🎭 Participa en el debate escrito. Elige tu posición, prepara argumentos y responde a los de tu compañero/a.</div>
+        ${videoYT('carnaval',
+          'Carnaval de Barranquilla — Historia y tradición',
+          'La historia del Carnaval de Barranquilla. Úsalo para preparar tus argumentos.',
+          'Narración en acento barranquillero'
+        )}
+        <div class="presentacion-card">
+          <h3>❓ Pregunta del debate</h3>
+          <p style="font-size:15px;margin-top:6px;opacity:.9">"¿El Carnaval de Barranquilla debe incorporar elementos modernos (redes sociales, música urbana) o debe mantenerse completamente tradicional?"</p>
+        </div>
+        <div class="seccion-titulo">1️⃣ Elige tu posición</div>
+        <div class="fila-2">
+          <div class="opcion-radio" id="pos-moderna" onclick="elegirPosicion('moderna')" style="text-align:center;padding:16px">
+            <b style="color:var(--verde)">✅ A favor de modernizarse</b>
+            <p style="font-size:12px;margin-top:4px;color:#666">El Carnaval debe evolucionar con la sociedad</p>
+          </div>
+          <div class="opcion-radio" id="pos-tradicional" onclick="elegirPosicion('tradicional')" style="text-align:center;padding:16px">
+            <b style="color:var(--rojo)">🏛️ A favor de la tradición</b>
+            <p style="font-size:12px;margin-top:4px;color:#666">El Carnaval debe preservar sus raíces culturales</p>
+          </div>
+        </div>
+        <div class="seccion-titulo">2️⃣ Prepara 3 argumentos (usando estructuras de opinión)</div>
+        ${[1,2,3].map(n=>`
+          <div style="margin-bottom:10px">
+            <label class="etiqueta">Argumento ${n}:</label>
+            <textarea class="campo" rows="2" placeholder="Creo que... / Me parece que... / Lo que más me preocupa es..." oninput="guardar('arg2-${n}',this.value)"></textarea>
+          </div>`).join('')}
+        <div class="seccion-titulo">3️⃣ Responde al argumento contrario</div>
+        <div class="tarjeta" style="background:#FFF9E6;border:1px solid #FFD580">
+          <h4 style="color:var(--naranja)">💬 Argumento del otro lado:</h4>
+          <p style="font-size:13px;margin-top:6px;font-style:italic" id="arg-contrario">"Aunque el Carnaval tiene raíces históricas, las nuevas generaciones necesitan identificarse con él. Si no se adapta, perderá participantes jóvenes y desaparecerá."</p>
+        </div>
+        <div style="margin-top:10px">
+          <label class="etiqueta">Tu respuesta (usa: aunque, sin embargo, a pesar de...):</label>
+          <textarea class="campo" rows="3" placeholder="Entiendo ese argumento, sin embargo creo que... Aunque es cierto que..., a diferencia de..." oninput="guardar('resp-contrario2',this.value)"></textarea>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(1,3)">✅ Debate completado</button>
+      `
+    },
+    {
+      tipo:"Cierre", titulo:"Escritura rápida", tiempo:"10 min",
+      contenido: () => `
+        <div class="instruccion">✍️ Escribe 4-5 oraciones usando contrastes temporales y lo que aprendiste hoy sobre el Carnaval.</div>
+        <div class="alerta-info alerta">💡 Usa: "Antes pensaba que... Ahora sé que... / Lo que más me sorprendió fue..."</div>
+        <textarea class="campo" rows="6" placeholder="Antes pensaba que el Carnaval era solo una fiesta. Ahora sé que es una expresión de identidad cultural. Lo que más me sorprendió fue..." oninput="contarPalabras(this,'cw-carnaval');guardar('cierre-carnaval',this.value)"></textarea>
+        <div class="contador-palabras" id="cw-carnaval">0 palabras</div>
+        <button class="btn btn-rojo" style="margin-top:12px" onclick="completarAct(1,4);mostrarConfeti()">🎉 ¡Terminar Clase 2!</button>
+      `
+    }
+  ]
+},
+
+// ════════════════════ CLASE 3 ════════════════════
+{
+  num:3, titulo:"Sabores colombianos: gastronomía como patrimonio",
+  objetivo:"Describir y comparar prácticas gastronómicas usando vocabulario culinario y conectores de contraste",
+  tiempo:"2 horas · 120 min",
+  actividades:[
+    {
+      tipo:"Pre-tarea", titulo:"El plato que me define", tiempo:"20 min",
+      contenido: () => `
+        <div class="instruccion">🍽️ La gastronomía dice mucho de una cultura. Reflexiona sobre la comida de tu país antes de conocer la colombiana.</div>
+        ${videoYT('bandeja_paisa',
+          'Gastronomía colombiana — Platos típicos de cada región',
+          'Recorrido gastronómico por Colombia. ¿Qué platos te llaman la atención?',
+          'Acento colombiano variado por regiones'
+        )}
+        <div class="regiones-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+          ${[
+            {n:"Arepas",e:"🫓",d:"Pan de maíz típico"},
+            {n:"Bandeja paisa",e:"🍛",d:"Plato típico de Antioquia"},
+            {n:"Ajiaco",e:"🍲",d:"Sopa bogotana con tres tipos de papa y pollo"},
+            {n:"Sancocho",e:"🥘",d:"Caldo con carne y verduras"},
+            {n:"Lechona",e:"🐷",d:"Cerdo relleno del Tolima"},
+            {n:"Buñuelos",e:"🟤",d:"Bolitas de masa y queso fritas"},
+          ].map(p=>`
+            <div style="background:linear-gradient(135deg,#FFF9F0,#FFF5E6);border-radius:10px;padding:14px;text-align:center;border:1px solid rgba(212,96,10,.2);box-shadow:0 2px 8px rgba(0,0,0,.05)">
+              <div style="font-size:30px">${p.e}</div>
+              <b style="font-size:12px;color:var(--naranja);display:block;margin-top:6px">${p.n}</b>
+              <p style="font-size:11px;color:#777;margin-top:2px;line-height:1.4">${p.d}</p>
+            </div>`).join('')}
+        </div>
+        <div class="seccion-titulo">🌍 Tu plato para Colombia</div>
+        <label class="etiqueta">Si tuvieras que elegir UN plato de tu cultura para presentar a alguien de Colombia, ¿cuál elegirías?</label>
+        <input class="campo" placeholder="Nombre del plato..." oninput="guardar('mi-plato',this.value)" style="margin-bottom:10px">
+        <label class="etiqueta">¿Por qué elegirías ese plato? ¿Qué representa de tu cultura?</label>
+        <textarea class="campo" rows="3" placeholder="Elegiría este plato porque representa..." oninput="guardar('mi-plato-razon',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(2,0)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Input", titulo:"La bandeja paisa", tiempo:"35 min",
+      contenido: () => `
+        <div class="instruccion">📖 Lee este texto sobre la bandeja paisa. Responde las preguntas y reflexiona.</div>
+        ${textoAutentico(
+          'Adaptado de El Colombiano / Semana Gastronómica',
+          'La bandeja paisa: símbolo de una región, historia de un pueblo',
+          `<p>La bandeja paisa es mucho más que un plato: es el retrato de toda una región. Nació en los Andes colombianos, en Antioquia, conocida por su gente trabajadora y orgullosa. Históricamente era la comida de los campesinos que necesitaban muchas calorías para trabajar en el campo desde el amanecer.</p>
+           <p>El plato incluye: <b>frijoles rojos, arroz blanco, carne molida, chicharrón, chorizo, morcilla, arepa, plátano maduro, aguacate y huevo frito</b>. Cada ingrediente tiene una historia. Los frijoles llegaron con las tradiciones indígenas. El chicharrón y el chorizo vinieron con los colonizadores españoles. El plátano fue traído de África durante la época colonial.</p>
+           <p>Hoy en día, la bandeja paisa es símbolo de orgullo paisa y colombiano, aunque algunos expertos en nutrición la señalan como poco saludable. Sin embargo, para los colombianos, comer una bandeja paisa no es solo alimentarse: es celebrar la identidad de toda una región.</p>`,
+          '"La bandeja paisa es la historia de Colombia en un plato." — Periodista de El Colombiano'
+        )}
+        ${audioWidget('🍛',
+          'Una paisa en la cocina — Podcast de El Colombiano',
+          'Ana Lucía Torres habla sobre la bandeja paisa y su significado cultural',
+          `<p><b>Ana Lucía (acento paisa/antioqueño):</b> "Mire, pa' nosotros los paisas, la bandeja paisa no es solo comida, ¿sí me entiende? Es como un abrazo de la abuela. Cuando usted está lejos de Medellín y de repente come una bandeja paisa, se le viene el alma al cuerpo. Eso es Colombia, pues."</p>
+           <p><b>Periodista:</b> "¿Y crees que tiene futuro este plato en la cocina moderna?"</p>
+           <p><b>Ana Lucía:</b> "Claro que sí, ¿cómo no? Ya hay chefs que la están reinterpretando, que le están poniendo toques gourmet. Pero la original, la que hace la mamá con fríjoles del día anterior... esa no tiene comparación, ¡qué chimba de plato!"</p>`,
+          '🎙️ Acento antioqueño/paisa'
+        )}
+        <div class="seccion-titulo">🔤 Vocabulario: deduce el significado</div>
+        ${[
+          {w:"campesino",opts:["persona de la ciudad","persona que trabaja en el campo","cocinero profesional"],c:1},
+          {w:"chicharrón",opts:["fruta tropical","piel de cerdo frita","tipo de arroz"],c:1},
+          {w:"morcilla",opts:["embutido de sangre","tipo de queso","pan de maíz"],c:0},
+        ].map((item,i)=>`
+          <div style="margin-bottom:12px">
+            <label class="etiqueta">${i+1}. ¿Qué significa "<b>${item.w}</b>" en el texto?</label>
+            ${item.opts.map((o,j)=>`
+              <div class="opcion-radio" onclick="verificarOpcion(this,${j},${item.c},'vocab3-${i}')">${o}</div>`).join('')}
+          </div>`).join('')}
+        <div class="seccion-titulo">💬 Preguntas de comprensión</div>
+        ${[
+          "¿Por qué la bandeja paisa era la comida de los campesinos?",
+          "¿Qué ingredientes tienen origen africano o español?",
+          "¿Por qué algunos la critican hoy en día?",
+        ].map((q,i)=>`
+          <div style="margin-bottom:10px">
+            <label class="etiqueta">${i+1}. ${q}</label>
+            <textarea class="campo" rows="2" placeholder="..." oninput="guardar('comp3-${i}',this.value)"></textarea>
+          </div>`).join('')}
+        <div class="seccion-titulo">🌍 Extensión intercultural</div>
+        <label class="etiqueta">¿Existe un plato en tu cultura que sea símbolo nacional? ¿Qué dice ese plato de tu sociedad?</label>
+        <textarea class="campo" rows="3" placeholder="En mi cultura, el plato símbolo es... y dice de nosotros que..." oninput="guardar('inter3',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(2,1)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Análisis lingüístico", titulo:"Comparar y contrastar culturas", tiempo:"25 min",
+      contenido: () => {
+        const frases = [
+          {ini:"En Colombia el almuerzo es la comida más importante. Sin embargo, en mi país",key:"c1"},
+          {ini:"Me gustaría probar el ajiaco porque",key:"c2"},
+          {ini:"A diferencia de la gastronomía colombiana, la de mi país",key:"c3"},
+          {ini:"Tanto la cocina colombiana como la de mi país tienen en común que",key:"c4"},
+          {ini:"Aunque el sancocho y",key:"c5"},
+        ];
+        return `
+          <div class="instruccion">🔗 Aprende a comparar culturas usando conectores de contraste y estructuras para expresar planes.</div>
+          <div class="tarjeta" style="background:var(--azul-claro);border:1px solid #B8CFF0">
+            <h4>📌 Conectores de comparación y contraste</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+              ${["igual que","diferente de","a diferencia de","sin embargo","aunque","en cambio","tanto... como...","me gustaría + inf.","tengo pensado + inf.","voy a + inf."].map(c=>`
+                <span style="background:#fff;border:1.5px solid var(--azul);color:var(--azul);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700">${c}</span>`).join('')}
+            </div>
+          </div>
+          <div class="seccion-titulo">✏️ Completa con tu opinión y los conectores</div>
+          ${frases.map((f,i)=>`
+            <div style="margin-bottom:14px">
+              <label class="etiqueta">${i+1}. Completa de forma personal:</label>
+              <div style="background:linear-gradient(135deg,#F5F8FF,#EEF3FF);border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:6px;border-left:4px solid var(--azul);font-style:italic;color:#2D3D6A">
+                ${f.ini}...
+              </div>
+              <textarea class="campo" rows="2" placeholder="..." oninput="guardar('${f.key}',this.value)"></textarea>
+            </div>`).join('')}
+          <button class="btn btn-primary" style="margin-top:12px" onclick="completarAct(2,2)">✅ Actividad completada</button>
+        `;
+      }
+    },
+    {
+      tipo:"Práctica comunicativa", titulo:"Mi plato vs. el colombiano", tiempo:"30 min",
+      contenido: () => `
+        <div class="instruccion">🏆 Prepara la presentación de tu plato cultural comparándolo con uno colombiano. ¡2-3 minutos!</div>
+        <div class="fila-2">
+          <div>
+            <label class="etiqueta">🌍 Mi plato cultural:</label>
+            <input class="campo" placeholder="Nombre del plato..." oninput="guardar('miplato-nombre',this.value)">
+          </div>
+          <div>
+            <label class="etiqueta">🇨🇴 Plato colombiano similar:</label>
+            <input class="campo" placeholder="¿Con cuál lo comparas?" oninput="guardar('col-plato-similar',this.value)">
+          </div>
+        </div>
+        <div class="seccion-titulo">📝 Estructura tu presentación</div>
+        ${[
+          {t:"1. Ingredientes principales",ph:"Los ingredientes son...",key:"pp1"},
+          {t:"2. ¿Cuándo y cómo se come?",ph:"Se come generalmente en... Es típico para...",key:"pp2"},
+          {t:"3. ¿Qué significa culturalmente?",ph:"Para mi cultura, este plato representa...",key:"pp3"},
+          {t:"4. Comparación con el plato colombiano",ph:"A diferencia de / Al igual que / Sin embargo...",key:"pp4"},
+        ].map(s=>`
+          <div style="margin-bottom:12px">
+            <label class="etiqueta">${s.t}</label>
+            <textarea class="campo" rows="2" placeholder="${s.ph}" oninput="guardar('${s.key}',this.value)"></textarea>
+          </div>`).join('')}
+        <div class="seccion-titulo">📢 Notas para la presentación oral</div>
+        <textarea class="campo" rows="3" placeholder="Palabras clave y frases que voy a usar..." oninput="guardar('notas-pp',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(2,3)">✅ Presentación lista</button>
+      `
+    },
+    {
+      tipo:"Cierre", titulo:"Receta de identidad cultural", tiempo:"10 min",
+      contenido: () => `
+        <div class="instruccion">🧁 Escribe la "receta" de tu identidad cultural, inspirándote en el estilo de una receta de cocina.</div>
+        <div class="tarjeta" style="background:linear-gradient(135deg,#FFF9F0,#FFF5E6);border:1px solid rgba(212,96,10,.2)">
+          <h4 style="color:var(--naranja)">📌 Ejemplo: "Receta para ser colombiano/a"</h4>
+          <p style="font-size:13px;line-height:2;margin-top:8px;font-style:italic;color:#4A3500">
+            "Para ser colombiano/a necesitas: una taza de alegría caribeña, dos cucharadas de orgullo paisa, una pizca de melancolía vallenata, mucho aguante y ganas de bailar..."
+          </p>
+        </div>
+        <div style="margin-top:14px">
+          <label class="etiqueta">✍️ Tu receta de identidad:</label>
+          <textarea class="campo" rows="7" placeholder="Para ser [tu nacionalidad] necesitas...&#10;una taza de...&#10;dos cucharadas de...&#10;una pizca de...&#10;mucho/a...&#10;y nunca olvides..." oninput="contarPalabras(this,'cw-receta');guardar('receta-id',this.value)"></textarea>
+          <div class="contador-palabras" id="cw-receta">0 palabras</div>
+        </div>
+        <button class="btn btn-rojo" style="margin-top:12px" onclick="completarAct(2,4);mostrarConfeti()">🎉 ¡Terminar Clase 3!</button>
+      `
+    }
+  ]
+},
+
+// ════════════════════ CLASE 4 ════════════════════
+{
+  num:4, titulo:"Músicas colombianas: ritmo, historia e identidad",
+  objetivo:"Comprender y expresar la función histórica de géneros musicales colombianos usando narración en pasado",
+  tiempo:"2 horas · 120 min",
+  actividades:[
+    {
+      tipo:"Pre-tarea", titulo:"La música que cuenta historias", tiempo:"20 min",
+      contenido: () => `
+        <div class="instruccion">🎵 Vas a conocer 4 géneros musicales colombianos. Escucha los fragmentos y reacciona.</div>
+        ${audioWidget('🎶',
+          'Fragmentos musicales — 4 géneros colombianos',
+          'Fragmentos representativos para identificar cada género',
+          `<p><b>Vallenato:</b> "La gota fría" — Carlos Vives / Diomedes Díaz (acordeón, caja, guacharaca)</p>
+           <p><b>Cumbia:</b> "La pollera colorá" — Wilson Choperena (ritmo afroindígena)</p>
+           <p><b>Champeta:</b> "Mi kolombia" — estilo barrial de Cartagena (influencia africana y caribeña)</p>
+           <p><b>Salsa caleña:</b> "El Cali pachanguero" — Grupo Niche (ritmo más rápido que la salsa neoyorquina)</p>`,
+          '🎵 Audios auténticos — activa el audio en clase'
+        )}
+        <div class="seccion-titulo">🎵 Cuatro géneros colombianos</div>
+        <div style="display:grid;gap:10px;margin-bottom:16px">
+          ${[
+            {g:"Vallenato",c:"#D4A017",d:"Costa Caribe · acordeón, caja, guacharaca · habla de amor y vida cotidiana · UNESCO 2016",r:"🪗"},
+            {g:"Cumbia",c:"#1B7A3A",d:"Costa Caribe · mezcla africana e indígena · baile circular de pareja · símbolo nacional",r:"💃"},
+            {g:"Champeta",c:"#7B2D8B",d:"Cartagena · música de barrio · influencia africana y caribeña · ¡popular y urbana!",r:"🎶"},
+            {g:"Salsa caleña",c:"#C0392B",d:"Cali · ritmo más rápido que la salsa neoyorquina · Cali es capital mundial de la salsa",r:"🕺"},
+          ].map(g=>`
+            <div style="display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:14px 16px;border-left:4px solid ${g.c};border:1px solid #EEF0F5;box-shadow:0 2px 8px rgba(0,0,0,.05)">
+              <span style="font-size:30px">${g.r}</span>
+              <div>
+                <b style="color:${g.c};font-size:15px;font-family:'Playfair Display',serif">${g.g}</b>
+                <p style="font-size:12px;color:#666;margin-top:3px;line-height:1.5">${g.d}</p>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="seccion-titulo">🤔 Reflexión</div>
+        <label class="etiqueta">¿Cuál de estos géneros te parece más interesante? ¿Por qué?</label>
+        <textarea class="campo" rows="2" placeholder="Me parece más interesante el/la... porque..." oninput="guardar('pref-musica',this.value)"></textarea>
+        <div style="margin-top:12px">
+          <label class="etiqueta">¿Tiene tu país un género musical que defina su identidad nacional?</label>
+          <input class="campo" placeholder="Sí, en mi país tenemos..." oninput="guardar('genero-mipais',this.value)">
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(3,0)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Input", titulo:"El vallenato: historia y leyenda", tiempo:"35 min",
+      contenido: () => `
+        <div class="instruccion">🎸 Lee sobre el vallenato y escucha el fragmento. Es Patrimonio de la Humanidad (UNESCO 2016).</div>
+        ${videoYT('vallenato',
+          'El vallenato — Historia del género musical colombiano',
+          'Documental sobre los orígenes del vallenato. Toma notas de las fechas y personajes importantes.',
+          'Acento costeño colombiano'
+        )}
+        ${textoAutentico(
+          'Adaptado de El Heraldo / Ministerio de Cultura de Colombia',
+          'El vallenato: voz del Caribe colombiano',
+          `<p>El vallenato nació en la costa Caribe de Colombia, especialmente en la región de Valledupar. Sus orígenes son una mezcla fascinante de tres culturas: la <b>europea</b> (el acordeón llegó con los alemanes en el siglo XIX), la <b>africana</b> (el tambor caja y el ritmo) y la <b>indígena</b> (la guacharaca, instrumento de raspado).</p>
+           <p>En sus inicios, los <b>juglares</b> —músicos ambulantes— cantaban sobre sus viajes, sus amores y los chismes de los pueblos. Caminaban de pueblo en pueblo contando historias con su música. El vallenato era el periódico de la gente pobre.</p>
+           <p>La leyenda más famosa habla de <b>Francisco el Hombre</b>, un juglar que se encontró con el diablo en un camino. Los dos tocaron el acordeón durante horas. Al final, Francisco tocó el Credo al revés y venció al diablo. Esta historia dice mucho sobre cómo el vallenato se convirtió en un símbolo de resistencia cultural.</p>
+           <p>En 2016, la UNESCO declaró el vallenato <b>Patrimonio Cultural Inmaterial de la Humanidad</b>. Hoy, artistas como Carlos Vives han llevado el vallenato a todo el mundo combinándolo con el rock y el pop.</p>`,
+          '"El vallenato no es solo música, es la memoria oral de la Costa Caribe." — Consuelo Araújonoguera, "La Cacica"'
+        )}
+        ${audioWidget('🪗',
+          'Entrevista: juglar vallenato — Radio Nacional de Colombia',
+          'Un músico de Valledupar habla sobre la tradición del vallenato',
+          `<p><b>Juglar (acento vallenato/costeño):</b> "Mire, yo aprendí a tocar el acordeón con mi papá, y mi papá con su papá. Eso es una cadena que no se puede romper. El vallenato no se aprende en una escuela; se aprende en las noches de parranda, escuchando a los viejos, viendo cómo los dedos bailan sobre el fuelle.</p>
+           <p>Uno toca y el acordeón habla. Habla de los amores perdidos, de los caminos, de la gente del pueblo. Eso es lo que los juglares hacíamos antes: éramos como los noticieros, pero con música. Si dos familias peleaban, el juglar lo cantaba. Si alguien se enamoraba, el juglar lo sabía antes."</p>`,
+          '🎙️ Acento vallenato costeño'
+        )}
+        <div class="seccion-titulo">🎯 Comprensión</div>
+        ${[
+          {q:"¿De dónde viene el acordeón en el vallenato?",opts:["De los indígenas colombianos","De los inmigrantes alemanes","De los esclavos africanos","De España"],c:1},
+          {q:"¿Cuál era la función social original del vallenato?",opts:["Música para bailar","Música para bodas","Forma de contar noticias y cuentos","Música religiosa"],c:2},
+          {q:"¿Qué hizo Francisco el Hombre para vencer al diablo?",opts:["Tocó más rápido","Tocó el Credo al revés","Tocó tres días sin parar","Inventó un ritmo nuevo"],c:1},
+        ].map((item,i)=>`
+          <div style="margin-bottom:14px">
+            <label class="etiqueta">${i+1}. ${item.q}</label>
+            ${item.opts.map((o,j)=>`<div class="opcion-radio" onclick="verificarOpcion(this,${j},${item.c},'comp4-${i}')">${o}</div>`).join('')}
+          </div>`).join('')}
+        <div class="seccion-titulo">💭 Debate rápido</div>
+        <label class="etiqueta">¿Crees que un género musical puede ser más representativo de un país que su bandera? ¿Por qué?</label>
+        <textarea class="campo" rows="3" placeholder="En mi opinión... / Creo que... / Me parece que..." oninput="guardar('debate-musica',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(3,1)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Análisis lingüístico", titulo:"Narrar la historia de una tradición", tiempo:"25 min",
+      contenido: () => `
+        <div class="instruccion">📚 Practica el indefinido e imperfecto para narrar la historia de una tradición. Usa el vallenato como modelo.</div>
+        <div class="tarjeta" style="background:var(--azul-claro);border:1px solid #B8CFF0">
+          <h4>📌 Modelo: historia del vallenato</h4>
+          <p style="font-size:13px;line-height:1.9;margin-top:8px">
+            "El vallenato <span style="color:var(--rojo);font-weight:800">nació (INDEF.)</span> en la costa Caribe. En sus inicios, los juglares <span style="color:var(--azul);font-weight:800">cantaban (IMPERF.)</span> sobre sus viajes y amores. Un día, un músico llamado Francisco el Hombre <span style="color:var(--rojo);font-weight:800">tocó (INDEF.)</span> tan bien que <span style="color:var(--rojo);font-weight:800">ganó (INDEF.)</span> un duelo con el diablo, según la leyenda."
+          </p>
+          <div class="fila-2" style="margin-top:10px">
+            <div style="background:#fff;border-radius:8px;padding:10px;font-size:12px;border-left:3px solid var(--rojo)">
+              <span style="color:var(--rojo);font-weight:800">INDEFINIDO</span>: acción puntual y terminada
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:10px;font-size:12px;border-left:3px solid var(--azul)">
+              <span style="color:var(--azul);font-weight:800">IMPERFECTO</span>: contexto, costumbre, descripción
+            </div>
+          </div>
+        </div>
+        <div class="seccion-titulo">✏️ Escribe la historia de tu género musical</div>
+        <div class="alerta-advertencia alerta">📝 Escribe 6-8 oraciones sobre la historia de un género musical de tu país. Mínimo 3 verbos en cada tiempo.</div>
+        <textarea class="campo" rows="8" placeholder="[Tu género musical] nació en... En sus inicios, los músicos... Un día,... Con el tiempo,..." oninput="contarPalabras(this,'cw-hist');guardar('hist-musica',this.value)"></textarea>
+        <div class="contador-palabras" id="cw-hist">0 palabras (objetivo: mínimo 80)</div>
+        <div class="seccion-titulo" style="margin-top:14px">🔄 Intercambio con un/a compañero/a</div>
+        <label class="etiqueta">Copia aquí el texto de tu compañero/a y señala los errores de tiempo verbal:</label>
+        <textarea class="campo" rows="5" placeholder="Texto de mi compañero/a... (señala errores con [])" oninput="guardar('texto-companyero',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="completarAct(3,2)">✅ Actividad completada</button>
+      `
+    },
+    {
+      tipo:"Práctica comunicativa", titulo:"Radio cultural colombiana", tiempo:"30 min",
+      contenido: () => `
+        <div class="instruccion">📻 Prepara tu segmento de radio cultural de 3 minutos sobre un género musical colombiano.</div>
+        ${audioWidget('📻',
+          'Modelo: segmento de radio — "Colombia Suena" (Radio Nacional)',
+          'Escucha este ejemplo de un segmento cultural radial para inspirarte',
+          `<p><b>Locutor (acento bogotano):</b> "Bienvenidos a Colombia Suena, el programa donde la música es historia. Hoy vamos a hablar del vallenato, ese acordeón que llora y ríe al mismo tiempo.</p>
+           <p>El vallenato nació en los caminos polvorientos de la Costa Caribe, cuando los juglares —músicos viajeros— contaban las noticias de pueblo en pueblo con su acordeón y sus tambores. Era el Twitter del siglo XIX, pero con mucho más sabor.</p>
+           <p>Hoy Carlos Vives lo lleva al mundo, pero la esencia sigue siendo la misma: el vallenato habla de amor, de vida, de Colombia. ¿Listos para escuchar? Aquí va..."</p>`,
+          '🎙️ Modelo de radio cultural colombiana'
+        )}
+        <div class="radio-studio">
+          <h4>📻 RADIO COLOMBIA CULTURAL</h4>
+          <div class="radio-display">
+            <div class="radio-titulo" id="radio-titulo">Tu programa aquí</div>
+            <div class="radio-subtitulo" id="radio-subtitulo">Listo para grabar</div>
+            <div class="ondas pausa" id="ondas">
+              <div class="onda" style="height:60%"></div>
+              <div class="onda" style="height:100%"></div>
+              <div class="onda" style="height:80%"></div>
+              <div class="onda" style="height:100%"></div>
+              <div class="onda" style="height:60%"></div>
+            </div>
+          </div>
+          <div class="radio-controls">
+            <button class="radio-btn" id="rbtn-play" onclick="toggleRadio()">▶ AL AIRE</button>
+            <button class="radio-btn" onclick="resetRadio()">⏹ Detener</button>
+          </div>
+        </div>
+        <div class="seccion-titulo">📝 Prepara tu guión</div>
+        <label class="etiqueta">Nombre de tu programa:</label>
+        <input class="campo" placeholder="Ej: 'Colombia Suena'" oninput="guardar('radio-name',this.value);document.getElementById('radio-titulo').textContent=this.value||'Tu programa aquí'">
+        <div style="margin-top:12px">
+          <label class="etiqueta">Género musical que presentarás:</label>
+          <select class="campo" onchange="guardar('radio-genero',this.value);document.getElementById('radio-subtitulo').textContent='Tema: '+this.value">
+            <option value="">Elige el género...</option>
+            <option>Vallenato</option><option>Cumbia</option><option>Champeta</option>
+            <option>Salsa caleña</option><option>Joropo</option><option>Chirimía</option>
+          </select>
+        </div>
+        <div class="seccion-titulo">Tu guión (estructura en 4 partes)</div>
+        ${[
+          {t:"🎙️ 1. Intro y bienvenida",ph:"Bienvenidos a [programa]. Hoy vamos a hablar de...",key:"r1"},
+          {t:"📖 2. Origen histórico (usa indefinido e imperfecto)",ph:"Este género nació en... En sus inicios, los músicos...",key:"r2"},
+          {t:"🎵 3. Descripción e importancia cultural",ph:"Sus instrumentos son... Lo que más me llama la atención es... Representa...",key:"r3"},
+          {t:"🌍 4. Comparación con tu cultura",ph:"A diferencia de [tu música], el/la... Sin embargo, ambos comparten...",key:"r4"},
+        ].map(s=>`
+          <div style="margin-bottom:12px">
+            <label class="etiqueta">${s.t}</label>
+            <textarea class="campo" rows="3" placeholder="${s.ph}" oninput="guardar('${s.key}',this.value)"></textarea>
+          </div>`).join('')}
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(3,3)">✅ Programa listo</button>
+      `
+    },
+    {
+      tipo:"Cierre", titulo:"Mi playlist colombiana", tiempo:"10 min",
+      contenido: () => `
+        <div class="instruccion">🎧 Crea tu playlist colombiana ideal para presentar Colombia a alguien de tu país. Justifica cada elección.</div>
+        ${[1,2,3,4].map(n=>`
+          <div class="tarjeta" style="margin-bottom:10px">
+            <div class="fila-2">
+              <div>
+                <label class="etiqueta">🎵 Canción / Género ${n}:</label>
+                <input class="campo" placeholder="Artista - Canción..." oninput="guardar('playlist-${n}',this.value)">
+              </div>
+              <div>
+                <label class="etiqueta">¿Por qué la incluyes?</label>
+                <input class="campo" placeholder="La incluiría porque representa..." oninput="guardar('playlist-r${n}',this.value)">
+              </div>
+            </div>
+          </div>`).join('')}
+        <button class="btn btn-rojo" style="margin-top:12px" onclick="completarAct(3,4);mostrarConfeti()">🎉 ¡Terminar Clase 4!</button>
+      `
+    }
+  ]
+},
+
+// ════════════════════ CLASE 5: TAREA FINAL ════════════════════
+{
+  num:5, titulo:"TAREA FINAL: Embajadores culturales de Colombia",
+  objetivo:"Producir una guía cultural integrando todas las habilidades y el contenido cultural de la unidad",
+  tiempo:"2 horas · 120 min",
+  actividades:[
+    {
+      tipo:"Pre-tarea", titulo:"Planificación de la guía cultural", tiempo:"30 min",
+      contenido: () => `
+        <div class="tarea-banner">
+          <h2>🏆 TAREA FINAL</h2>
+          <p style="font-size:15px;margin-top:8px">Crea una <b>Guía Cultural de Colombia</b> de 200+ palabras para viajeros de tu país y preséntala oralmente ante la clase.</p>
+        </div>
+        ${videoYT('colombia_travel',
+          '¿Por qué visitar Colombia? — Guía para viajeros',
+          'Mira este video para inspirarte en la creación de tu guía cultural.',
+          'Distintos acentos colombianos'
+        )}
+        <div class="seccion-titulo">1️⃣ Tus decisiones</div>
+        <div class="fila-2">
+          <div>
+            <label class="etiqueta">🗺️ Región colombiana que presentarás:</label>
+            <select class="campo" onchange="guardar('tf-region',this.value)">
+              <option value="">Elige una región...</option>
+              <option>Costa Caribe</option><option>Región Andina</option><option>Pacífico</option>
+              <option>Amazonía</option><option>Orinoquía / Llanos</option><option>Región Insular</option>
+            </select>
+          </div>
+          <div>
+            <label class="etiqueta">👥 ¿A quién va dirigida tu guía?</label>
+            <input class="campo" placeholder="Viajeros de [tu país]..." oninput="guardar('tf-dirigida',this.value)">
+          </div>
+        </div>
+        <div class="seccion-titulo">2️⃣ Esquema previo</div>
+        ${[
+          {t:"Título creativo de tu guía:",ph:"Ej: 'Colombia, el país que te roba el corazón'",key:"tf-titulo"},
+          {t:"3 razones para visitar Colombia:",ph:"1. ... / 2. ... / 3. ...",key:"tf-razones"},
+          {t:"Tradición o fiesta elegida:",ph:"¿Cuál y por qué?",key:"tf-tradicion"},
+          {t:"2 platos gastronómicos:",ph:"Plato 1: ... / Plato 2: ...",key:"tf-gastronomia"},
+          {t:"Género musical:",ph:"¿Cuál y qué historia tiene?",key:"tf-musica"},
+        ].map(s=>`
+          <div style="margin-bottom:12px">
+            <label class="etiqueta">${s.t}</label>
+            <textarea class="campo" rows="2" placeholder="${s.ph}" oninput="guardar('${s.key}',this.value)"></textarea>
+          </div>`).join('')}
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(4,0)">✅ Planificación lista</button>
+      `
+    },
+    {
+      tipo:"Input", titulo:"Escritura de la guía cultural", tiempo:"35 min",
+      contenido: () => `
+        <div class="instruccion">✍️ Escribe tu guía cultural completa. Usa todo lo aprendido en las 4 clases anteriores.</div>
+        ${textoAutentico(
+          'Adaptado de Colombia Travel / ProColombia',
+          'Ejemplo: Guía cultural de la Costa Caribe colombiana',
+          `<p>La <b>Costa Caribe de Colombia</b> es una de las regiones más vibrantes y coloridas del continente americano. Si visitas esta región, prepárate para una experiencia que va mucho más allá del sol y el mar.</p>
+           <p>En <b>Barranquilla</b>, la ciudad "Puerta de Oro de Colombia", cada febrero se vive el Carnaval más importante de América Latina después del de Río de Janeiro. Cuatro días de música, disfraces y comparsas en los que toda la ciudad sale a la calle.</p>
+           <p>La gastronomía caribeña es un universo aparte: el <b>sancocho de gallina</b>, el arroz con coco, los camarones al ajillo y el patacón pisado son platos que cuentan la historia de la mezcla de culturas que definió esta región.</p>
+           <p>Y su música: el vallenato, declarado Patrimonio de la Humanidad, nació aquí. El acordeón, la caja y la guacharaca suenan en cada esquina, en cada parranda, en cada momento de alegría.</p>`,
+          '"Visitar la Costa Caribe es entender de dónde viene el alma de Colombia."'
+        )}
+        <div class="seccion-titulo">✍️ Tu guía cultural (mínimo 200 palabras)</div>
+        <div class="alerta-info alerta">💡 Recuerda incluir: descripción de la región, tradición/fiesta, gastronomía, música, y recomendaciones personales. Usa estructuras de opinión y contraste.</div>
+        <textarea class="campo" style="min-height:220px" placeholder="[Título de tu guía]&#10;&#10;Colombia es un país que... Si visitas [región], descubrirás que...&#10;&#10;En cuanto a la gastronomía, debes probar...&#10;&#10;La música más representativa es...&#10;&#10;En mi opinión, lo que más te sorprenderá será..." oninput="contarPalabras(this,'cw-guia');guardar('guia-cultural',this.value)"></textarea>
+        <div class="contador-palabras" id="cw-guia">0 palabras (mínimo: 200)</div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(4,1)">✅ Guía escrita</button>
+      `
+    },
+    {
+      tipo:"Práctica comunicativa", titulo:"Presentación oral: Embajador/a cultural", tiempo:"30 min",
+      contenido: () => `
+        <div class="instruccion">🎤 Presenta tu guía cultural oralmente ante la clase. Tienes 3-4 minutos.</div>
+        <div class="presentacion-card">
+          <h3>🌟 ¡Eres Embajador/a Cultural de Colombia!</h3>
+          <p style="opacity:.85;margin-top:8px;line-height:1.6">Presenta tu guía con confianza. Habla claro, usa las estructuras aprendidas y contagia el entusiasmo por Colombia.</p>
+        </div>
+        <div class="seccion-titulo">⏱️ Temporizador de presentación</div>
+        <div id="timer-oral" class="timer">
+          <span>⏱️ Tiempo:</span>
+          <span class="timer-num" id="t-display">0:00</span>
+          <button class="btn btn-primary btn-sm" onclick="toggleTimer()">▶ Iniciar</button>
+          <button class="btn btn-outline btn-sm" onclick="resetTimer()">↩ Reset</button>
+        </div>
+        <div class="seccion-titulo">📝 Recordatorio de estructura (3-4 min)</div>
+        ${[
+          "🎯 Introducción: ¿A quién va dirigida tu guía? ¿Por qué elegiste esa región?",
+          "🗺️ La región: describe su geografía y cultura brevemente",
+          "🎊 Tradición/Fiesta: explica su significado cultural y origen histórico",
+          "🍽️ Gastronomía: presenta 2 platos y lo que representan culturalmente",
+          "🎵 Música: ¿qué género elegiste? ¿Por qué es representativo?",
+          "🌍 Cierre: ¿Qué has aprendido sobre Colombia que no sabías antes?",
+        ].map((s,i)=>`
+          <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;padding:8px 12px;background:#FAFBFF;border-radius:8px;border:1px solid #E5EAF5">
+            <span style="background:var(--azul);color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px">${i+1}</span>
+            <p style="font-size:13px;line-height:1.6;color:#444">${s}</p>
+          </div>`).join('')}
+        <div class="seccion-titulo">✏️ Notas para presentar</div>
+        <textarea class="campo" rows="5" placeholder="Palabras clave... frases que quiero usar... ¡no escribas todo, solo apuntes!" oninput="guardar('notas-oral',this.value)"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="completarAct(4,2)">✅ Presentación realizada</button>
+      `
+    },
+    {
+      tipo:"Cierre", titulo:"Autoevaluación y cierre de unidad", tiempo:"20 min",
+      contenido: () => `
+        <div class="instruccion">🔍 Evalúa tu propio aprendizaje. Usa el semáforo: 🟢 Lo domino, 🟡 Necesito más práctica, 🔴 Debo repasar.</div>
+        <div style="margin-bottom:16px">
+          ${[
+            "Puedo hablar sobre las regiones de Colombia usando vocabulario específico",
+            "Uso el indefinido e imperfecto correctamente para narrar el pasado",
+            "Expreso opiniones y contrastes usando estructuras de nivel B1",
+            "Entiendo textos sobre cultura colombiana y puedo responder preguntas",
+            "Puedo comparar aspectos culturales de Colombia con los de mi país",
+            "Produzco textos de 200+ palabras sobre cultura de forma coherente",
+          ].map((item,i)=>`
+            <div class="auto-item">
+              <label>${item}</label>
+              <div class="semaforo">
+                <button class="sem-btn sem-verde" onclick="semaforo(this,${i},'verde')" title="Lo domino">🟢</button>
+                <button class="sem-btn sem-ambar" onclick="semaforo(this,${i},'ambar')" title="Necesito práctica">🟡</button>
+                <button class="sem-btn sem-rojo-b" onclick="semaforo(this,${i},'rojo')" title="Debo repasar">🔴</button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="seccion-titulo">💬 Reflexión final</div>
+        <label class="etiqueta">¿Qué es lo más interesante que descubriste sobre Colombia en esta unidad?</label>
+        <textarea class="campo" rows="4" placeholder="Lo más interesante que descubrí fue... Antes pensaba que... Ahora entiendo que... Lo que más me gustó fue..." oninput="guardar('reflexion-final',this.value)"></textarea>
+        <div class="seccion-titulo" style="margin-top:16px">🌟 Rúbrica de evaluación — Tarea Final</div>
+        <div class="rubrica-grid">
+          ${[
+            "Contenido cultural (precisión e información)",
+            "Vocabulario (variedad y precisión)",
+            "Gramática (indefinido/imperfecto, estructuras B1)",
+            "Cohesión y coherencia del texto",
+            "Presentación oral (pronunciación, fluidez, expresividad)",
+          ].map((crit,i)=>`
+            <div class="rubrica-item">
+              <label>${crit}</label>
+              <div class="rubrica-stars" id="stars-${i}">
+                ${[1,2,3,4].map(n=>`<span class="star" onclick="ponEstrella(this,'rub-${i}',${n})">★</span>`).join('')}
+              </div>
+              <div class="rubrica-nivel" id="rub-${i}-label"></div>
+              <input type="hidden" id="rub-${i}" value="0">
+            </div>`).join('')}
+        </div>
+        <button class="btn btn-verde" style="margin-top:12px" onclick="calcularRubrica()">📊 Calcular puntuación</button>
+        <div id="puntuacion-total" style="display:none;margin-top:14px;background:linear-gradient(135deg,#0D2444,#1A3A6B);color:#fff;border-radius:14px;padding:20px;text-align:center">
+          <p style="font-size:14px;opacity:.8">Puntuación total</p>
+          <p style="font-size:40px;font-weight:900;color:var(--amarillo);font-family:'Playfair Display',serif" id="pts-total">—</p>
+          <p style="font-size:16px;font-weight:700;margin-top:4px" id="pts-nivel">—</p>
+          <p style="font-size:12px;opacity:.6;margin-top:6px">/ 20 puntos</p>
+        </div>
+        <div style="margin-top:20px;text-align:center">
+          <button class="btn btn-amarillo" style="font-size:16px;padding:14px 32px" onclick="completarUnidad()">
+            🎓 ¡Completar unidad!
+          </button>
+        </div>
+      `
+    }
+  ]
+}
+
+];
+
+// ── FUNCIONES ──────────────────────────────────────────────────────────────
+function irClase(idx) {
+  estado.clase = idx;
+  document.querySelectorAll('.cls-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  renderClase(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderClase(idx) {
+  const cl = clases[idx];
+  const main = document.getElementById('main');
+  const banderaHTML = `<div class="bandera-strip"></div>`;
+  let html = `
+    <div class="clase-header">
+      ${banderaHTML}
+      <div class="tag">Clase ${cl.num} · ELE B1</div>
+      <h1>${cl.titulo}</h1>
+      <p>🎯 <b>Objetivo:</b> ${cl.objetivo}</p>
+      <div class="clase-meta">
+        <span>⏱️ <b>${cl.tiempo}</b></span>
+        <span>📚 <b>${cl.actividades.length}</b> actividades</span>
+        <span>🇨🇴 Cultura colombiana</span>
+      </div>
+    </div>
+  `;
+  cl.actividades.forEach((act, ai) => {
+    const badge = getBadge(act.tipo);
+    const comp = (estado.completadas[idx]||[]).includes(ai);
+    html += `
+      <div class="actividad" id="act-${idx}-${ai}">
+        <div class="act-header" onclick="toggleAct(${idx},${ai})">
+          <span class="act-badge ${badge.cls}">${badge.emoji} ${act.tipo}</span>
+          <h3>${act.titulo} ${comp ? '✅' : ''}</h3>
+          <span class="act-time">⏱️ ${act.tiempo}</span>
+          <span class="act-toggle" id="tog-${idx}-${ai}">▼</span>
+        </div>
+        <div class="act-body" id="body-${idx}-${ai}"></div>
+      </div>
+    `;
+  });
+  main.innerHTML = html;
+  toggleAct(idx, 0);
+  actualizarProgreso();
+}
+
+function toggleAct(ci, ai) {
+  const body = document.getElementById(`body-${ci}-${ai}`);
+  const tog = document.getElementById(`tog-${ci}-${ai}`);
+  if (!body) return;
+  if (!body.classList.contains('open')) {
+    if (!body.innerHTML.trim()) body.innerHTML = clases[ci].actividades[ai].contenido();
+    body.classList.add('open');
+    if(tog) tog.textContent = '▲';
+    initDrag(ci, ai);
+  } else {
+    body.classList.remove('open');
+    if(tog) tog.textContent = '▼';
+  }
+}
+
+function getBadge(tipo) {
+  const map = {
+    "Pre-tarea":{cls:"badge-pretarea",emoji:"🔍"},
+    "Input":{cls:"badge-input",emoji:"📖"},
+    "Análisis lingüístico":{cls:"badge-analisis",emoji:"🧠"},
+    "Práctica comunicativa":{cls:"badge-practica",emoji:"🗣️"},
+    "Tarea":{cls:"badge-tarea",emoji:"✍️"},
+    "Cierre":{cls:"badge-cierre",emoji:"🎯"},
+  };
+  return map[tipo] || {cls:"badge-input",emoji:"📌"};
+}
+
+function completarAct(ci, ai) {
+  if (!estado.completadas[ci]) estado.completadas[ci] = [];
+  if (!estado.completadas[ci].includes(ai)) estado.completadas[ci].push(ai);
+  const act = document.getElementById(`act-${ci}-${ai}`);
+  if (act) {
+    const h3 = act.querySelector('h3');
+    if (h3 && !h3.textContent.includes('✅')) h3.textContent += ' ✅';
+    act.style.borderLeft = '4px solid var(--verde)';
+  }
+  actualizarProgreso();
+  const total = clases[ci].actividades.length;
+  const done = (estado.completadas[ci]||[]).length;
+  if (done < total) {
+    setTimeout(() => { toggleAct(ci, Math.min(ai+1, total-1)); }, 300);
+  }
+}
+
+function actualizarProgreso() {
+  let total = 0, done = 0;
+  clases.forEach((cl,ci) => {
+    total += cl.actividades.length;
+    done += (estado.completadas[ci]||[]).length;
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+// ── DRAG & DROP ────────────────────────────────────────────────────────────
+function initDrag(ci, ai) {
+  setTimeout(() => {
+    document.querySelectorAll('.drag-chip[draggable]').forEach(chip => {
+      chip.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', chip.dataset.word);
+        e.dataTransfer.effectAllowed = 'move';
+        chip.style.opacity = '0.5';
+      });
+      chip.addEventListener('dragend', () => chip.style.opacity = '1');
+    });
+    document.querySelectorAll('.drop-col').forEach(col => {
+      col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drop-target'); });
+      col.addEventListener('dragleave', () => col.classList.remove('drop-target'));
+      col.addEventListener('drop', e => {
+        e.preventDefault();
+        col.classList.remove('drop-target');
+        const word = e.dataTransfer.getData('text/plain');
+        const orig = document.querySelector(`.drag-chip[data-word="${word}"]`);
+        if (orig) {
+          const newChip = orig.cloneNode(true);
+          col.appendChild(newChip);
+          orig.remove();
+        }
+      });
+    });
+  }, 100);
+}
+
+// ── VERIFICAR OPCIONES ─────────────────────────────────────────────────────
+const respondidas = {};
+function verificarOpcion(el, idx, correct, key) {
+  if (respondidas[key]) return;
+  respondidas[key] = true;
+  el.classList.add(idx === correct ? 'correcta' : 'incorrecta');
+  if (idx !== correct) {
+    const opts = el.parentElement.querySelectorAll('.opcion-radio');
+    if (opts[correct]) opts[correct].classList.add('correcta');
+  }
+}
+
+// ── VERBOS ────────────────────────────────────────────────────────────────
+function corregirVerbos() {
+  const inputs = document.querySelectorAll('.completar-espacio');
+  let ok = 0;
+  inputs.forEach(inp => {
+    const sol = (inp.dataset.sol||'').toLowerCase().trim();
+    const val = inp.value.toLowerCase().trim();
+    inp.classList.remove('correcto','incorrecto');
+    if (!val) return;
+    if (val === sol) { inp.classList.add('correcto'); ok++; }
+    else inp.classList.add('incorrecto');
+  });
+  const fb = document.getElementById('fb-verbos');
+  if (!fb) return;
+  fb.className = 'feedback-box visible';
+  if (ok === inputs.length) {
+    fb.innerHTML = '<div class="alerta alerta-exito">🎉 ¡Excelente! Todos los verbos son correctos.</div>';
+  } else {
+    fb.innerHTML = `<div class="alerta alerta-advertencia">🔍 ${ok}/${inputs.length} correctos. Los errores están marcados en rojo. Inténtalo de nuevo.</div>`;
+  }
+}
+
+// ── PALABRAS ───────────────────────────────────────────────────────────────
+function contarPalabras(ta, id) {
+  const n = ta.value.trim().split(/\s+/).filter(w=>w).length;
+  const el = document.getElementById(id);
+  if (el) el.textContent = n + ' palabras' + (id.includes('guia') ? ' (mínimo: 200)' : '');
+}
+
+// ── POSICION DEBATE ────────────────────────────────────────────────────────
+function elegirPosicion(pos) {
+  document.getElementById('pos-moderna')?.classList.remove('correcta');
+  document.getElementById('pos-tradicional')?.classList.remove('correcta');
+  document.getElementById('pos-'+pos)?.classList.add('correcta');
+  guardar('posicion-debate', pos);
+  const argEl = document.getElementById('arg-contrario');
+  if(argEl) {
+    argEl.textContent = pos === 'moderna'
+      ? '"El Carnaval tiene 200 años de historia. Si incorporamos la música urbana y las influencias externas, perderemos lo que nos hace únicos. Las tradiciones son patrimonio, no mercancía."'
+      : '"Aunque el Carnaval tiene raíces históricas, las nuevas generaciones necesitan identificarse con él. Si no se adapta, perderá participantes jóvenes y desaparecerá."';
+  }
+}
+
+// ── RADIO ─────────────────────────────────────────────────────────────────
+let radioOn = false;
+function toggleRadio() {
+  radioOn = !radioOn;
+  const ondas = document.getElementById('ondas');
+  const btn = document.getElementById('rbtn-play');
+  if(radioOn) {
+    ondas && ondas.classList.remove('pausa');
+    btn && (btn.textContent = '⏸ EN PAUSA');
+    btn && btn.classList.add('active');
+  } else {
+    ondas && ondas.classList.add('pausa');
+    btn && (btn.textContent = '▶ AL AIRE');
+    btn && btn.classList.remove('active');
+  }
+}
+function resetRadio() {
+  radioOn = false;
+  const ondas = document.getElementById('ondas');
+  const btn = document.getElementById('rbtn-play');
+  ondas && ondas.classList.add('pausa');
+  btn && (btn.textContent = '▶ AL AIRE');
+  btn && btn.classList.remove('active');
+}
+
+// ── TIMER ─────────────────────────────────────────────────────────────────
+let timerInt=null, timerSec=0, timerRun=false;
+function toggleTimer() {
+  timerRun = !timerRun;
+  const btn = document.querySelector('[onclick="toggleTimer()"]');
+  if(timerRun) {
+    timerInt = setInterval(() => {
+      timerSec++;
+      const m = Math.floor(timerSec/60), s = timerSec%60;
+      const el = document.getElementById('t-display');
+      if(el) el.textContent = m+':'+(s<10?'0':'')+s;
+    }, 1000);
+    if(btn) btn.textContent = '⏸ Pausar';
+    document.getElementById('timer-oral')?.classList.add('corriendo');
+  } else {
+    clearInterval(timerInt);
+    if(btn) btn.textContent = '▶ Continuar';
+    document.getElementById('timer-oral')?.classList.remove('corriendo');
+  }
+}
+function resetTimer() {
+  clearInterval(timerInt);
+  timerRun = false; timerSec = 0;
+  const el = document.getElementById('t-display');
+  if(el) el.textContent = '0:00';
+  document.getElementById('timer-oral')?.classList.remove('corriendo');
+  const btn = document.querySelector('[onclick="toggleTimer()"]');
+  if(btn) btn.textContent = '▶ Iniciar';
+}
+
+// ── RÚBRICA ───────────────────────────────────────────────────────────────
+const nivelLabels = {1:"Necesita mejorar",2:"Suficiente",3:"Bien",4:"Excelente ⭐"};
+function ponEstrella(el, rubId, n) {
+  const stars = el.parentElement.querySelectorAll('.star');
+  stars.forEach((s,i) => s.classList.toggle('active', i < n));
+  const label = document.getElementById(rubId+'-label');
+  if(label) label.textContent = nivelLabels[n] || '';
+  const hidden = document.getElementById(rubId);
+  if(hidden) hidden.value = n;
+}
+function calcularRubrica() {
+  let total = 0;
+  for(let i=0;i<5;i++) {
+    const el = document.getElementById('rub-'+i);
+    total += el ? parseInt(el.value)||0 : 0;
+  }
+  const nivel = total>=17?'Sobresaliente 🌟':total>=13?'Notable 👍':total>=9?'Aprobado ✅':'Necesita recuperación';
+  const div = document.getElementById('puntuacion-total');
+  if(div) {
+    div.style.display = 'block';
+    document.getElementById('pts-total').textContent = total;
+    document.getElementById('pts-nivel').textContent = nivel;
+  }
+}
+
+// ── SEMÁFORO ──────────────────────────────────────────────────────────────
+function semaforo(btn, idx, color) {
+  const item = btn.closest('.auto-item');
+  item.querySelectorAll('.sem-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  guardar('auto-'+idx, color);
+}
+
+// ── CONFETI ────────────────────────────────────────────────────────────────
+function mostrarConfeti() {
+  const colores = ['#F5C518','#C0392B','#1A3A6B','#1E8449','#fff','#FF6B35'];
+  for(let i=0;i<80;i++) {
+    const div = document.createElement('div');
+    div.style.cssText = `position:fixed;top:-10px;left:${Math.random()*100}%;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;background:${colores[Math.floor(Math.random()*colores.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation:caer ${1.5+Math.random()*2}s linear forwards;pointer-events:none;z-index:9999`;
+    document.body.appendChild(div);
+    setTimeout(()=>div.remove(), 3500);
+  }
+  if(!document.getElementById('caer-style')) {
+    const st = document.createElement('style');
+    st.id='caer-style';
+    st.textContent='@keyframes caer{to{transform:translateY(110vh) rotate(720deg);opacity:0}}';
+    document.head.appendChild(st);
+  }
+}
+
+// ── COMPLETAR UNIDAD ───────────────────────────────────────────────────────
+function completarUnidad() {
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div style="text-align:center;padding:48px 20px;position:relative;z-index:1">
+      <div class="bandera-strip" style="max-width:300px;margin:0 auto 24px"></div>
+      <div style="font-size:72px;margin-bottom:16px">🎓</div>
+      <h1 style="font-family:'Playfair Display',serif;color:var(--azul);font-size:32px;margin-bottom:12px">¡Felicitaciones!</h1>
+      <p style="font-size:16px;color:#666;margin-bottom:28px;line-height:1.6">Has completado la unidad <b style="color:var(--azul)">Colombia en el corazón</b><br>¡Ahora eres un/a verdadero/a Embajador/a Cultural de Colombia!</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:650px;margin:0 auto 32px">
+        ${[
+          {t:"Colombia y sus regiones",e:"🌎",c:"#FFF3CD"},
+          {t:"Carnaval de Barranquilla",e:"🎭",c:"#D1ECF1"},
+          {t:"Gastronomía colombiana",e:"🍽️",c:"#F8D7DA"},
+          {t:"Músicas colombianas",e:"🎵",c:"#CCE5FF"},
+          {t:"Embajador/a cultural",e:"🏆",c:"#D4EDDA"}
+        ].map(item=>`
+          <div style="background:${item.c};border-radius:12px;padding:16px 12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+            <div style="font-size:28px">${item.e}</div>
+            <span style="display:inline-block;margin-top:6px;font-size:16px">✅</span>
+            <p style="font-size:11px;margin-top:4px;font-weight:700;color:#333">${item.t}</p>
+          </div>`).join('')}
+      </div>
+      <div style="background:linear-gradient(135deg,#0D2444,#1A3A6B);color:#fff;border-radius:16px;padding:24px;max-width:520px;margin:0 auto 28px;box-shadow:0 8px 28px rgba(13,36,68,.3)">
+        <p style="font-size:15px;line-height:1.8;font-style:italic;font-family:'Playfair Display',serif">"La cultura no es lo que entra en los museos y palacios, sino lo que sale de la gente por las calles."</p>
+        <p style="font-size:13px;opacity:.6;margin-top:10px;font-weight:700">— Gabriel García Márquez</p>
+      </div>
+      <button class="btn btn-amarillo" style="font-size:15px;padding:12px 28px" onclick="irClase(0)">🔄 Volver al inicio</button>
+    </div>
+  `;
+  mostrarConfeti();
+  setTimeout(mostrarConfeti, 600);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+irClase(0);
+</script>
+</body>
+</html>
